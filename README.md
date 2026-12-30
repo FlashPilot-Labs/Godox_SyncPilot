@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://flashpilot-labs.github.io/Godox_SyncPilot/"><b>🌐 打开 SyncPilot</b></a> ·
-  <a href="SyncPilot.html">离线版</a> ·
+  <a href="https://github.com/FlashPilot-Labs/Godox_SyncPilot/archive/refs/heads/main.zip">下载离线包</a> ·
   <a href="docs/使用指南.md">使用指南</a> ·
   <a href="vendor/">原厂固件</a> ·
   <a href="https://github.com/FlashPilot-Labs/Godox_SyncPilot/issues">问题反馈</a>
@@ -35,7 +35,7 @@
 
 ## 🛠️ 开始使用
 
-1. **打开工具**　点击 [在线使用](https://flashpilot-labs.github.io/Godox_SyncPilot/)，或在 [SyncPilot.html](SyncPilot.html) 文件页点击右上角的 **Download raw file**，保存后用 Chrome 或 Edge 打开。
+1. **打开工具**　点击 [在线使用](https://flashpilot-labs.github.io/Godox_SyncPilot/)。如果网页打不开，可[下载离线包](https://github.com/FlashPilot-Labs/Godox_SyncPilot/archive/refs/heads/main.zip)，解压后双击其中的 `SyncPilot.html`。只想下载单个网页时，在 [SyncPilot.html](SyncPilot.html) 文件页点击 **Download raw file**。
 2. **选择常用 ID**　保留「智能推荐」，按使用频率添加 ID。最重要的放第一行。只想体验时，填入 `01` 和 `25` 即可。
 3. **比较并保存**　依次点击 ID 标签，尽量让「冲突检查」两项都相差 **至少 2 位**。在「方案管理」中导出 JSON，供以后加灯使用。
 4. **导出固件**　将引闪器和接收灯各自的原厂 BIN 一起拖入网页，点击「检查并导出固件」。单份下载为 BIN，多份打包为 ZIP。解压后按机型逐一核对。
