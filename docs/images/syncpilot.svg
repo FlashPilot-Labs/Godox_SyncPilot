@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 276" width="1240" height="276" role="img" aria-labelledby="title">
+  <title id="title">SyncPilot · Godox G3 无线同步字配置工具 · ID 01 示例</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.15">
+      <stop stop-color="#09090b"/><stop offset=".65" stop-color="#191a1d"/><stop offset="1" stop-color="#0e0e11"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.05" fill="#fff" opacity=".09"/>
+    </pattern>
+    <linearGradient id="fade"><stop offset=".2" stop-color="#000"/><stop offset=".53" stop-color="#fff"/></linearGradient>
+    <mask id="grid"><rect width="1240" height="276" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1240" height="276" rx="20" fill="url(#bg)"/>
+  <rect width="1240" height="276" rx="20" fill="url(#dots)" mask="url(#grid)"/>
+  <rect x="64" y="76" width="75" height="75" rx="20" fill="#fafafa"/>
+  <path d="M76 115h10l8-22 13 42 9-34 5 14h7" fill="none" stroke="#09090b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif">
+    <text x="156" y="139" font-weight="700" font-size="78" letter-spacing="-4" fill="#fafafa">SyncPilot</text>
+    <text x="65" y="201" font-size="26" letter-spacing="1" fill="#c6c6cc">Godox G3 · 无线同步字配置工具</text>
+  </g>
+  <rect x="574" y="31" width="618" height="214" rx="18" fill="#0a0a0c" stroke="#36373c" stroke-width="1.3"/>
+  <g transform="translate(-5 4)" font-family="Consolas, 'Liberation Mono', monospace" fill="#fafafa">
+    <text x="610" y="91" font-size="31" font-weight="bold" letter-spacing="-1">0x61B4 <tspan fill="#71717a">→</tspan> 0x742A</text>
+    <circle cx="994" cy="82" r="4.3" fill="#f4f4f5"/>
+    <text x="1160" y="88" font-size="17" text-anchor="end" fill="#c5c5cd">ID 01 · 2.4 GHz</text>
+    <g font-size="14" letter-spacing=".6" fill="#a1a1aa"><text x="609" y="137">FROM</text><text x="609" y="179">TO</text></g>
+  </g>
+  <g transform="translate(-5 4)" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" text-anchor="middle" font-weight="bold">
+    <rect x="665" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="677.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="695" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="707.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="725" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="737.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="755" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="767.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="795" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="807.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="825" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="837.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="855" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="867.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="885" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="897.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="925" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="937.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="955" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="967.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="985" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="997.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="1015" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="1027.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="1055" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="1067.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="1085" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="1097.5" y="137" fill="#a1a1aa">1</text>
+    <rect x="1115" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="1127.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="1145" y="116" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="1157.5" y="137" fill="#a1a1aa">0</text>
+    <rect x="665" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="677.5" y="179" fill="#a1a1aa">0</text>
+    <rect x="695" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="707.5" y="179" fill="#a1a1aa">1</text>
+    <rect x="725" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="737.5" y="179" fill="#a1a1aa">1</text>
+    <rect x="755" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="767.5" y="179" fill="#09090b">1</text>
+    <rect x="795" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="807.5" y="179" fill="#a1a1aa">0</text>
+    <rect x="825" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="837.5" y="179" fill="#09090b">1</text>
+    <rect x="855" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="867.5" y="179" fill="#a1a1aa">0</text>
+    <rect x="885" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="897.5" y="179" fill="#09090b">0</text>
+    <rect x="925" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="937.5" y="179" fill="#09090b">0</text>
+    <rect x="955" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="967.5" y="179" fill="#a1a1aa">0</text>
+    <rect x="985" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="997.5" y="179" fill="#a1a1aa">1</text>
+    <rect x="1015" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="1027.5" y="179" fill="#09090b">0</text>
+    <rect x="1055" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="1067.5" y="179" fill="#09090b">1</text>
+    <rect x="1085" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="1097.5" y="179" fill="#09090b">0</text>
+    <rect x="1115" y="158" width="25" height="31" rx="5" fill="#f4f4f5"/><text x="1127.5" y="179" fill="#09090b">1</text>
+    <rect x="1145" y="158" width="25" height="31" rx="5" fill="#1b1b1e"/><text x="1157.5" y="179" fill="#a1a1aa">0</text>
+  </g>
+</svg>

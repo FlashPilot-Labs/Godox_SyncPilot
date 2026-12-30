@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 24" width="501" height="24" font-family="Verdana, Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="12" text-anchor="middle" fill="#fff" role="img" aria-labelledby="title">
+  <title id="title">SyncPilot 0.1 · 79 份固件 · 中文与英文 · GPL-3.0-only</title>
+  <g transform="translate(0)"><rect width="92" height="24" rx="4" fill="#28648b"/><path d="M4 0h46v24H4q-4 0-4-4V4Q0 0 4 0Z" fill="#35353c"/><text x="25" y="16.4">版本</text><text x="71" y="16.4">0.1</text></g>
+  <g transform="translate(100)"><rect width="112" height="24" rx="4" fill="#28648b"/><path d="M4 0h46v24H4q-4 0-4-4V4Q0 0 4 0Z" fill="#35353c"/><text x="25" y="16.4">固件</text><text x="81" y="16.4">79 BIN</text></g>
+  <g transform="translate(220)"><rect width="123" height="24" rx="4" fill="#16725e"/><path d="M4 0h46v24H4q-4 0-4-4V4Q0 0 4 0Z" fill="#35353c"/><text x="25" y="16.4">语言</text><text x="86.5" y="16.4">中文 / EN</text></g>
+  <g transform="translate(351)"><rect width="150" height="24" rx="4" fill="#9e5122"/><path d="M4 0h46v24H4q-4 0-4-4V4Q0 0 4 0Z" fill="#35353c"/><text x="25" y="16.4">许可</text><text x="100" y="16.4">GPL-3.0-only</text></g>
+</svg>

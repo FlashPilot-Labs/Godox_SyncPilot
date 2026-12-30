@@ -1,0 +1,35 @@
+# Keep new BINs local. Only the verified originals in firmware/ are tracked.
+*.[bB][iI][nN]
+*.[zZ][iI][pP]
+SyncPilot_*.[jJ][sS][oO][nN]
+*.exe
+*.dll
+*.elf
+*.pdf
+
+# Local research, browser captures and build output
+research/
+output/
+dist/
+.playwright-cli/
+*.log
+*.png
+*.bak
+
+# Developer environments and private configuration
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

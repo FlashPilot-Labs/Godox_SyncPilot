@@ -1,0 +1,1968 @@
+<!doctype html>
+<!-- SyncPilot | Copyright (C) 2026 Ha. | SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncPilot · 无线同步字配置</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fafafa;
+  --surface:#ffffff;
+  --subtle:#f4f4f5;
+  --subtle-hover:#ebebee;
+  --border:#e4e4e7;
+  --border-strong:#d4d4d8;
+  --fg:#09090b;
+  --fg-2:#3f3f46;
+  --muted:#71717a;
+  --muted-2:#a1a1aa;
+  --accent:#09090b;
+  --accent-hover:#27272a;
+  --accent-fg:#ffffff;
+  --header-bg:rgba(250,250,250,.85);
+  --modalbar-bg:rgba(255,255,255,.92);
+  --focus-ring:rgba(9,9,11,.08);
+  --seg-active:#ffffff;
+  --seg-shadow:0 1px 2px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.04);
+  --flash-bg:#f4f4f5;
+  --warn:#dc2626;
+  --warn-fg:#991b1b;
+  --warn-bg:#fef2f2;
+  --warn-border:#fecaca;
+  --dark-bg:#09090b;
+  --dark-surface:#141417;
+  --dark-border:#27272a;
+  --dark-fg:#fafafa;
+  --dark-muted:#a1a1aa;
+  --sans:-apple-system,BlinkMacSystemFont,"Inter","SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --radius-lg:14px;
+  --radius-md:9px;
+  --radius-sm:6px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#09090b;
+  --surface:#111114;
+  --subtle:#18181b;
+  --subtle-hover:#222226;
+  --border:#27272a;
+  --border-strong:#3f3f46;
+  --fg:#fafafa;
+  --fg-2:#d4d4d8;
+  --muted:#a1a1aa;
+  --muted-2:#71717a;
+  --accent:#fafafa;
+  --accent-hover:#e4e4e7;
+  --accent-fg:#09090b;
+  --header-bg:rgba(9,9,11,.82);
+  --modalbar-bg:rgba(17,17,20,.92);
+  --focus-ring:rgba(250,250,250,.14);
+  --seg-active:#27272a;
+  --seg-shadow:0 1px 2px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);
+  --flash-bg:#1c1c21;
+  --warn:#f87171;
+  --warn-fg:#fca5a5;
+  --warn-bg:rgba(220,38,38,.14);
+  --warn-border:rgba(248,113,113,.3);
+  --dark-bg:#060608;
+  --dark-surface:#121215;
+  --dark-border:#232328;
+  color-scheme:dark;
+}
+html{
+  font:14px/1.5 var(--sans);
+  color:var(--fg);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body,p,h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{
+  font-size:13px;font-weight:500;cursor:pointer;appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:transparent;border:1px solid transparent;
+  padding:6px 10px;border-radius:var(--radius-sm);
+  transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,opacity .15s ease;
+}
+button:hover:not(:disabled){background:var(--subtle);color:var(--fg)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:2px solid var(--fg);outline-offset:2px;
+}
+input,select{
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);padding:7px 10px;min-width:0;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+input:focus,select:focus{
+  border-color:var(--fg);outline:none;box-shadow:0 0 0 3px var(--focus-ring);
+}
+svg{
+  width:15px;height:15px;stroke:currentColor;fill:none;
+  stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;
+}
+[hidden],:empty.error,:empty#receipt{display:none!important}
+
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+
+/* Sticky Glass Header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:var(--header-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+nav,.brand,.navlinks,.local,h2,.row,.live,.setting,.seg,.bits,.idRow,.frow,.num,.signal,.tabs,.dock-head,.telemetry-foot{
+  display:flex;align-items:center;
+}
+nav{min-height:54px;gap:12px}
+.brand{font-size:15.5px;font-weight:650;letter-spacing:-.03em;gap:9px;color:var(--fg)}
+.brand i{
+  display:grid;place-items:center;width:26px;height:26px;
+  background:var(--accent);color:var(--accent-fg);border-radius:7px;
+}
+.brand svg{width:16px;height:16px}
+.navline{width:1px;height:15px;background:var(--border)}
+.subbrand{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.local{
+  gap:5px;font-size:11.5px;font-weight:500;color:var(--muted);
+  background:var(--surface);border:1px solid var(--border);
+  padding:3px 9px;border-radius:999px;margin-left:4px;
+}
+.local svg{width:13px;height:13px;color:var(--fg)}
+.navlinks{margin-left:auto;gap:4px}
+.navlinks button{color:var(--fg-2);padding:5px 9px;font-size:12.5px}
+.navlinks button:hover:not(:disabled){color:var(--fg);background:var(--subtle)}
+.navlinks b{
+  font:500 11px/1 var(--mono);color:var(--fg-2);
+  background:var(--subtle);border:1px solid var(--border);
+  padding:3px 6px;border-radius:999px;
+}
+#theme,#lang{
+  border-color:var(--border);background:var(--surface);
+  font-size:12px;padding:4px 8px;
+}
+#theme{width:32px;height:28px;padding:0;margin-left:4px;color:var(--fg-2)}
+#lang{min-width:42px;height:28px;margin-left:2px}
+#theme:hover,#lang:hover{border-color:var(--border-strong);background:var(--subtle);color:var(--fg)}
+
+/* Compact Intro Strip */
+.intro{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:22px 0 18px;
+}
+.intro h1{font-size:21px;font-weight:650;letter-spacing:-.025em;color:var(--fg)}
+.intro p{font-size:13px;color:var(--muted)}
+
+/* Bento Cockpit Grid */
+.bento{display:grid;gap:16px}
+.workbench{
+  display:grid;
+  grid-template-columns:minmax(0,4.6fr) minmax(0,7.4fr);
+  gap:16px;
+  align-items:stretch;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  box-shadow:0 1px 2px rgba(0,0,0,.025);
+  min-width:0;
+}
+.row{justify-content:space-between;gap:10px}
+.cap{margin-bottom:12px;min-height:26px}
+h2{font-size:14px;font-weight:600;letter-spacing:-.015em;gap:8px;color:var(--fg)}
+.step-tag{
+  font:500 10.5px/1 var(--mono);color:var(--muted);
+  background:var(--subtle);border:1px solid var(--border);
+  padding:3px 6px;border-radius:5px;text-transform:uppercase;
+}
+.link,.quiet{font-size:12px;gap:5px;padding:4px 8px;color:var(--fg-2)}
+.link:hover:not(:disabled),.quiet:hover:not(:disabled){color:var(--fg);background:var(--subtle)}
+.link svg,.quiet svg{width:13.5px;height:13.5px}
+
+/* Left Panel: Controls (K + IDs) */
+.controls{display:flex;flex-direction:column}
+.controls section{padding:18px 20px}
+.controls section+section{border-top:1px solid var(--border);flex:1;display:flex;flex-direction:column}
+
+.seg{
+  padding:3px;background:var(--subtle);border:1px solid var(--border);
+  gap:3px;border-radius:var(--radius-md);
+}
+.seg button{
+  flex:1;color:var(--muted);font-size:12.5px;font-weight:500;
+  padding:6px 6px;border-radius:6px;border:none;
+}
+.seg button:hover:not(.active){color:var(--fg);background:transparent}
+.seg button.active{
+  background:var(--seg-active);color:var(--fg);font-weight:600;
+  box-shadow:var(--seg-shadow);
+}
+.setting{margin-top:12px;gap:8px}
+.num{
+  border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--bg);min-width:0;flex:1;padding:7px 12px;gap:8px;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+}
+.num:focus-within{
+  border-color:var(--fg);background:var(--surface);
+  box-shadow:0 0 0 3px var(--focus-ring);
+}
+.num input{
+  flex:1;min-width:0;padding:0;outline:none;border:0;
+  font:600 21px/1.25 var(--mono);background:none;
+  box-shadow:none;letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+}
+.num span{
+  font:500 12px var(--mono);color:var(--muted);
+  background:var(--surface);border:1px solid var(--border);
+  padding:2px 6px;border-radius:5px;
+}
+#another{
+  background:var(--surface);color:var(--fg);border:1px solid var(--border);
+  align-self:stretch;padding:0 12px;border-radius:var(--radius-md);font-size:12.5px;
+}
+#another:hover:not(:disabled){background:var(--subtle);border-color:var(--border-strong)}
+
+.hint{font-size:12px;line-height:1.55;color:var(--muted);margin-top:9px}
+.error{
+  color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);
+  padding:7px 10px;border-radius:var(--radius-sm);
+  font-size:12px;margin-top:10px;overflow-wrap:anywhere;
+}
+
+/* ID List inside Controls */
+#ids{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.idRow{
+  gap:8px;padding:5px 6px 5px 10px;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);
+}
+.idRow label{
+  font:500 12px var(--mono);min-width:34px;color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.idRow input{
+  flex:1;font:600 14px/1.2 var(--mono);
+  padding:5px 9px;width:64px;max-width:120px;
+  background:var(--surface);font-variant-numeric:tabular-nums;
+}
+.idRow small{font:11px var(--mono);color:var(--muted-2);margin-left:auto;margin-right:2px}
+.idRow button{
+  font-size:12px;color:var(--muted);width:26px;height:26px;padding:0;border-radius:5px;
+}
+.idRow button:hover:not(:disabled){background:var(--surface);border-color:var(--border);color:var(--fg)}
+.idRow button:disabled{opacity:.22}
+
+/* Right Panel: Unified Split-Tone Telemetry Card */
+.telemetry{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:0 1px 2px rgba(0,0,0,.025);
+  min-width:0;
+}
+.monitor{
+  background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(255,255,255,.09),transparent 72%),var(--dark-bg);
+  color:var(--dark-fg);
+  padding:20px 22px 18px;
+  border-bottom:1px solid var(--dark-border);
+}
+.monitor-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.monitor h2{color:#fff;font-size:14px}
+.live{
+  gap:6px;font:500 11px var(--mono);color:var(--dark-muted);
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  padding:3px 8px;border-radius:999px;margin-left:auto;
+}
+.live span{
+  width:6px;height:6px;border-radius:50%;background:#fafafa;
+  box-shadow:0 0 0 3px rgba(250,250,250,.18);
+}
+.tabs{
+  gap:5px;margin-top:14px;overflow:auto;scrollbar-width:thin;padding-bottom:2px;
+}
+.tabs button{
+  background:var(--dark-surface);color:var(--dark-muted);
+  padding:4px 9px;font:500 11.5px var(--mono);white-space:nowrap;
+  border:1px solid var(--dark-border);border-radius:5px;
+}
+.tabs button:hover:not(.active){color:#fff;border-color:#3f3f46;background:#1c1c21}
+.tabs .active{color:#09090b;border-color:#fafafa;background:#fafafa;font-weight:600}
+
+.signal-row{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  margin:16px 0 14px;flex-wrap:wrap;
+}
+.signal{gap:16px}
+.signal .val{display:flex;flex-direction:column;gap:2px;min-width:0}
+.signal small{color:var(--dark-muted);font-size:11px;letter-spacing:.03em}
+.signal b{
+  font:600 clamp(22px,2.2vw,28px)/1.1 var(--mono);
+  letter-spacing:-.03em;color:#d4d4d8;font-variant-numeric:tabular-nums;
+}
+.signal b.new{color:#ffffff}
+.signal svg{color:#52525b;margin-top:14px;width:18px;height:18px}
+.delta-pill{
+  font:600 12px var(--mono);color:#fafafa;
+  background:#18181b;border:1px solid #2e2e34;
+  padding:4px 9px;border-radius:6px;white-space:nowrap;
+}
+
+.bits-wrap{display:flex;flex-direction:column;gap:5px}
+.bits{gap:3px}
+.bits span{
+  flex:1;padding:5px 0;text-align:center;
+  color:#71717a;font:500 12.5px/1.1 var(--mono);
+  border:1px solid #27272a;background:#141417;border-radius:4px;
+  font-variant-numeric:tabular-nums;
+}
+.bits span:nth-child(4n+5){margin-left:7px}
+.bits .diff{background:#fafafa;color:#09090b;border-color:#fafafa;font-weight:700}
+.legend{
+  font-size:11.5px;color:#71717a;margin-top:10px;
+}
+
+/* Conflict Section fused cleanly below Monitor */
+.risk{padding:18px 22px 20px;flex:1;display:flex;flex-direction:column}
+.risk .cap{margin-bottom:12px}
+.risk em{
+  font:500 11px/1 var(--mono);font-style:normal;
+  color:var(--fg);background:var(--subtle);border:1px solid var(--border);
+  padding:3px 7px;border-radius:5px;white-space:nowrap;
+}
+.metrics-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;
+}
+.metric{
+  display:flex;flex-direction:column;gap:6px;
+  padding:12px 14px;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);
+}
+.metric-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.metric-top>span{font-size:12px;font-weight:500;color:var(--muted)}
+.metric-top b{
+  font:600 14px var(--mono);color:var(--fg);
+  background:var(--surface);border:1px solid var(--border);
+  padding:2px 8px;border-radius:5px;white-space:nowrap;
+}
+.metric-top b.warn{
+  color:var(--warn-fg);background:var(--warn-bg);border-color:var(--warn-border);
+}
+.metric small{
+  font-size:11.5px;color:var(--fg-2);font-family:var(--mono);overflow-wrap:anywhere;
+}
+.preferred{
+  color:var(--fg);font-weight:500;font-size:12.5px;
+  background:var(--subtle);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:9px 12px;margin:0;
+}
+.preferred.warn{
+  color:var(--warn-fg);background:var(--warn-bg);border-color:var(--warn-border);
+}
+.warn-msg{
+  color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);
+  border-radius:var(--radius-sm);padding:8px 11px;margin-top:8px;font-size:12px;
+}
+.warn{color:var(--warn-fg)}
+
+.guide-fold{margin-top:10px}
+.guide-fold summary{
+  font-size:12px;font-weight:500;color:var(--muted);
+  cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:5px;
+  user-select:none;
+}
+.guide-fold summary::-webkit-details-marker{display:none}
+.guide-fold summary::before{content:"▸";font-size:11px;transition:transform .15s ease;display:inline-block}
+.guide-fold[open] summary::before{transform:rotate(90deg)}
+.guide-fold summary:hover{color:var(--fg)}
+.gaps{margin:9px 0 6px;font-size:12px}
+.gaps :is(th,td){padding:5px 7px}
+.gaps thead{background:var(--bg)}
+.gaps tbody th{color:var(--fg);font-weight:600}
+.gaps tbody th.warn{color:var(--warn-fg)}
+.gaps tr>:nth-child(-n+2){white-space:nowrap;width:1%}
+.gaps tr>:nth-child(2){text-align:center;font-family:var(--mono)}
+.riskkey{color:var(--muted);font-size:11.5px;margin:0}
+
+/* Bottom Full-Width Firmware I/O Dock */
+.dock{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  align-items:stretch;
+  overflow:hidden;
+}
+.dock-io{padding:18px 22px;min-width:0}
+.dock-action{
+  padding:18px 22px;
+  background:var(--bg);
+  border-left:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+#drop{
+  width:100%;min-height:74px;
+  border:1px dashed var(--border-strong);background:var(--bg);
+  padding:14px 16px;border-radius:var(--radius-md);gap:14px;
+  color:var(--fg);justify-content:flex-start;
+}
+#drop i{
+  flex:none;display:grid;place-items:center;
+  width:36px;height:36px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);color:var(--fg);
+}
+#drop svg{width:17px;height:17px}
+#drop span{text-align:left}
+#drop strong{font-size:13.5px;font-weight:600;display:block}
+#drop small{font-size:12px;display:block;color:var(--muted);font-weight:400;margin-top:2px}
+#drop:hover,#drop.over{border-color:var(--fg);background:var(--subtle)}
+#drop:hover i,#drop.over i{border-color:var(--fg)}
+#drop.small{min-height:0;padding:8px 12px;gap:10px}
+#drop.small i{width:26px;height:26px}
+#drop.small i svg{width:13px;height:13px}
+#drop.small small{display:none}
+
+#files{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));
+  gap:8px;max-height:220px;overflow:auto;
+}
+#files:not(:empty){margin-top:10px}
+.frow{
+  gap:9px;padding:9px 11px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--radius-md);font-size:12.5px;overflow-wrap:anywhere;
+  align-items:flex-start;
+}
+.frow>svg{color:var(--fg);width:14px;height:14px;margin-top:2px}
+.frow>div{flex:1;min-width:0}
+.frow strong{font-weight:600;font-size:12.5px;display:block}
+.frow small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px;font-family:var(--mono)}
+.frow.bad{color:var(--warn-fg);background:var(--warn-bg);border-color:var(--warn-border)}
+.frow.bad>svg,.frow.bad small{color:var(--warn-fg)}
+.frow button{padding:3px;color:var(--muted)}
+.frow button:hover{color:var(--fg);background:var(--subtle-hover)}
+
+.primary{
+  background:var(--accent);color:var(--accent-fg);width:100%;
+  font-size:13.5px;font-weight:600;padding:11px 14px;
+  border-radius:var(--radius-md);border:1px solid var(--accent);
+}
+.primary:enabled:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--accent-fg)}
+.primary:disabled{
+  background:var(--surface);color:var(--muted-2);border-color:var(--border);opacity:1;
+}
+#status{text-align:center;font-size:11.5px;color:var(--muted);line-height:1.45}
+#receipt{
+  grid-column:1 / -1;
+  padding:14px 22px;border-top:1px solid var(--border);background:var(--surface);
+}
+#receipt details{margin-top:6px}
+#receipt code{
+  display:block;font-size:11px;color:var(--muted);
+  background:var(--bg);border:1px solid var(--border);
+  padding:6px 8px;border-radius:6px;margin-top:4px;word-break:break-all;
+}
+
+/* Footer */
+footer{
+  font-size:11.5px;display:flex;justify-content:space-between;gap:16px;
+  padding:20px 2px 30px;color:var(--muted);
+}
+footer span:last-child{font-family:var(--mono);white-space:nowrap;color:var(--muted-2)}
+
+#license{font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:0}
+#body pre{font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Modal */
+dialog{
+  border:1px solid var(--border);color:var(--fg);background:var(--surface);
+  border-radius:var(--radius-lg);padding:0;
+  width:min(640px,94vw);max-height:86vh;overscroll-behavior:contain;
+  box-shadow:0 20px 50px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.06);
+}
+dialog::backdrop{background:rgba(9,9,11,.45);backdrop-filter:blur(4px)}
+.modalbar{
+  position:sticky;top:0;background:var(--modalbar-bg);backdrop-filter:blur(10px);
+  padding:14px 22px;border-bottom:1px solid var(--border);z-index:1;
+}
+#body{padding:18px 22px 22px;font-size:13.5px;overflow-wrap:anywhere}
+#body p{color:var(--fg-2);margin-bottom:12px}
+#body h3{font-size:14px;font-weight:600;color:var(--fg);margin:15px 0 5px}
+#body h3:first-child{margin-top:0}
+#body input[type=search]{width:100%;margin-bottom:12px;padding:8px 11px}
+#body .link{
+  padding:7px 12px;margin:4px 8px 4px 0;
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  border-radius:var(--radius-sm);font-weight:500;
+}
+#body .link:hover:not(:disabled){background:var(--subtle);border-color:var(--border-strong)}
+#body .primary{margin-top:16px}
+#body .confirm{
+  display:flex;align-items:flex-start;gap:9px;margin-top:12px;
+  font-size:13px;color:var(--fg);cursor:pointer;
+}
+input[type=checkbox]{
+  width:16px;height:16px;margin-top:2px;accent-color:var(--fg);flex:none;cursor:pointer;
+}
+#body .warn,#risk .warn{color:var(--warn-fg)}
+#body .note{
+  background:var(--subtle);border:1px solid var(--border);
+  padding:11px 13px;border-radius:var(--radius-md);color:var(--fg-2);
+}
+
+table{
+  width:100%;font-size:12.5px;text-align:left;
+  border-collapse:collapse;font-variant-numeric:tabular-nums;
+}
+th,td{padding:8px 6px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:11.5px;font-weight:600}
+td code,code,.mono{font-family:var(--mono)}
+#body .sm{font-size:12px;color:var(--muted)}
+details{margin-top:6px;font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--fg-2);font-weight:500}
+.flash{background:var(--flash-bg)}
+.flash td:first-child{font-weight:700;color:var(--fg)}
+.placeholder{
+  min-height:132px;display:grid;place-items:center;
+  color:var(--dark-muted);font-size:13px;text-align:center;
+}
+#rows tr>:nth-child(-n+2){white-space:nowrap;width:1%;padding-right:12px}
+#rows tr>:nth-child(n+3){overflow-wrap:normal;word-break:normal}
+
+/* Responsive */
+@media(max-width:960px){
+  .workbench{grid-template-columns:1fr}
+  .dock{grid-template-columns:1fr}
+  .dock-action{border-left:none;border-top:1px solid var(--border)}
+  .intro{flex-direction:column;gap:4px}
+}
+@media(max-width:840px){
+  .subbrand,.navline,.local{display:none}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 24px)}
+  .navlinks button:not(#theme) svg{display:none}
+  .navlinks b{display:none}
+  .navlinks button{padding:5px 7px;font-size:12px}
+  .metrics-grid{grid-template-columns:1fr}
+  .bits{gap:2px}
+  .bits span{font-size:11px;padding:4px 0}
+  .bits span:nth-child(4n+5){margin-left:3px}
+  .seg svg{display:none}
+  footer{flex-wrap:wrap}
+}
+@media(max-width:480px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:9px 0 5px}
+  .brand{grid-area:1/1/2/-1}
+  .navlinks{display:contents}
+  #theme,#lang{grid-area:1/3;justify-self:end}
+  #theme{margin-right:48px}
+  .navlinks button:not(#theme) svg{display:block}
+  .navlinks button{white-space:nowrap;padding-inline:2px}
+  .controls section,.risk,.monitor,.dock-io,.dock-action,#receipt{padding-inline:14px}
+  .cap{flex-wrap:wrap;gap:4px}
+  .cap .link{padding-inline:2px;white-space:nowrap}
+  .gaps :is(th,td){padding-inline:4px}
+  #rows table{font-size:12px}
+  #rows td small{display:block;font-size:11px;line-height:1.45}
+  #rows tr>:nth-child(-n+2){padding-right:6px}
+  #rows td{vertical-align:top}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+<symbol id="ico-wave" viewBox="0 0 32 32"><path d="M2 17h5l4-12 6 22 5-18 3 8h5" stroke-width="3.2"/></symbol>
+<symbol id="ico-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 5V2m6 3V2M9 22v-3m6 3v-3M5 9H2m3 6H2m20 0h-3m3-6h-3M9 9h6v6H9z"/></symbol>
+<symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-3v.1"/></symbol>
+<symbol id="ico-up" viewBox="0 0 24 24"><path d="M5 17a4.7 4.7 0 0 1 1-9.2A6.6 6.6 0 0 1 18.8 9 4.2 4.2 0 0 1 19 17M12 21V10m-4 4 4-4 4 4"/></symbol>
+<symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="ico-rotate" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+<symbol id="ico-tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol id="ico-gear" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+<symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 2 3 6c0 9 3 13 9 16 6-3 9-7 9-16z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="ico-star" viewBox="0 0 24 24"><path d="M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6"/></symbol>
+<symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+<symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></symbol>
+</svg>
+<header>
+  <nav class="wrap">
+    <div class="brand"><i><svg><use href="#ico-wave"/></svg></i>SyncPilot</div>
+    <span class="navline"></span>
+    <span class="subbrand">G3 <span data-l="BIN 工具|BIN utility"></span></span>
+    <div class="local"><svg><use href="#ico-shield"/></svg><span data-l="纯本地 · 不上传|Offline · Local"></span></div>
+    <div class="navlinks">
+      <button id="config"><svg><use href="#ico-gear"/></svg><span data-l="方案管理|Presets"></span></button>
+      <button id="devices"><svg><use href="#ico-chip"/></svg><span data-l="支持列表|Supported"></span> <b id="number"></b></button>
+      <button id="guide"><svg><use href="#ico-info"/></svg><span data-l="使用说明|Guide"></span></button>
+      <button id="theme" aria-label="切换主题 / Toggle theme"></button>
+      <button id="lang">EN</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1 data-l="无线同步字配置|Wireless sync setup"></h1>
+    <p data-l="为引闪器和接收灯写入同一常数，降低同频道串闪风险。|Match one constant across triggers and lights to reduce cross-triggers."></p>
+  </div>
+
+  <div class="bento">
+    <!-- Row 1: Controls (Left) + Unified Monitor & Conflict Telemetry (Right) -->
+    <div class="workbench">
+      <div class="card controls">
+        <section>
+          <div class="row cap">
+            <h2><span class="step-tag">K</span><span data-l="同步常数|Sync constant"></span></h2>
+          </div>
+          <div class="seg" id="modes">
+            <button data-mode="auto"><svg><use href="#ico-star"/></svg><span data-l="智能推荐|Recommend"></span></button>
+            <button data-mode="manual" data-l="手动输入|Manual"></button>
+            <button data-mode="restore" data-l="还原原厂|Restore"></button>
+          </div>
+          <div class="setting">
+            <label class="num"><input id="k" aria-label="K" inputmode="numeric" maxlength="6" autocomplete="off"><span id="hex"></span></label>
+            <button id="another"><svg><use href="#ico-rotate"/></svg><span data-l="换一个|Another"></span></button>
+          </div>
+          <p id="explain" class="hint"></p>
+          <p id="error" class="error" role="alert"></p>
+        </section>
+        <section>
+          <div class="row cap">
+            <h2><span class="step-tag">ID</span><span data-l="常用无线 ID|Preferred wireless IDs"></span></h2>
+            <button class="link" id="add" data-l="＋ 添加 ID|＋ Add ID"></button>
+          </div>
+          <div id="ids"></div>
+          <p class="hint" data-l="靠前的优先级更高，0 对应 ID OFF。|Higher rows take priority. 0 represents ID OFF."></p>
+        </section>
+      </div>
+
+      <div class="telemetry">
+        <div class="monitor">
+          <div class="monitor-head">
+            <h2 data-l="同步字分析|Sync analysis"></h2>
+            <span class="live"><span></span>2.4 GHz</span>
+          </div>
+          <div id="preview"></div>
+        </div>
+        <section class="risk">
+          <div class="row cap">
+            <h2><span data-l="冲突检查|Conflict check"></span><em id="currentId" hidden></em></h2>
+            <button class="link" id="all"><span data-l="全部 100 个 ID|All 100 IDs"></span><svg aria-hidden="true"><use href="#ico-arrow"/></svg></button>
+          </div>
+          <div id="risk"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Row 2: Full-Width Firmware I/O Dock -->
+    <div class="card dock">
+      <div class="dock-io">
+        <div class="row cap">
+          <h2><span class="step-tag">BIN</span><span data-l="固件导入与队列|Firmware queue"></span></h2>
+          <button class="quiet" id="clear" hidden data-l="全部移除|Remove all"></button>
+        </div>
+        <button id="drop">
+          <i><svg><use href="#ico-up"/></svg></i>
+          <span>
+            <strong data-l="拖入原厂 .bin 固件，或点击选择文件|Drop factory .bin firmware or click to browse"></strong>
+            <small data-l="支持批量导入引闪器与灯具，离线逐字节校验指纹|Batch load triggers and receivers — verified locally via SHA-256"></small>
+          </span>
+        </button>
+        <input id="choose" type="file" accept=".bin" multiple hidden>
+        <div id="files" aria-live="polite"></div>
+      </div>
+      <div class="dock-action">
+        <button id="generate" class="primary" disabled><svg><use href="#ico-download"/></svg><span data-l="检查并导出固件|Review and export"></span></button>
+        <p id="status" aria-live="polite"></p>
+      </div>
+      <div id="receipt"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span data-l="仅限本人有权配置的设备。离线验证不代表真机通过。|For authorized devices only. Offline checks do not verify hardware."></span>
+    <span>SyncPilot / 0.1 · <button id="license">GPL-3.0-only</button></span>
+  </footer>
+</main>
+<input id="loadConfig" type="file" accept=".json" hidden>
+<dialog id="modal">
+  <div class="row modalbar">
+    <h2 id="subject"></h2>
+    <button id="close" aria-label="关闭 / Close"><svg><use href="#ico-close"/></svg></button>
+  </div>
+  <div id="body"></div>
+</dialog>
+<template id="licenseText"><pre>                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. &lt;https://fsf.org/&gt;
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The GNU General Public License is a free, copyleft license for
+software and other kinds of works.
+
+  The licenses for most software and other practical works are designed
+to take away your freedom to share and change the works.  By contrast,
+the GNU General Public License is intended to guarantee your freedom to
+share and change all versions of a program--to make sure it remains free
+software for all its users.  We, the Free Software Foundation, use the
+GNU General Public License for most of our software; it applies also to
+any other work released this way by its authors.  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+them if you wish), that you receive source code or can get it if you
+want it, that you can change the software or use pieces of it in new
+free programs, and that you know you can do these things.
+
+  To protect your rights, we need to prevent others from denying you
+these rights or asking you to surrender the rights.  Therefore, you have
+certain responsibilities if you distribute copies of the software, or if
+you modify it: responsibilities to respect the freedom of others.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must pass on to the recipients the same
+freedoms that you received.  You must make sure that they, too, receive
+or can get the source code.  And you must show them these terms so they
+know their rights.
+
+  Developers that use the GNU GPL protect your rights with two steps:
+(1) assert copyright on the software, and (2) offer you this License
+giving you legal permission to copy, distribute and/or modify it.
+
+  For the developers' and authors' protection, the GPL clearly explains
+that there is no warranty for this free software.  For both users' and
+authors' sake, the GPL requires that modified versions be marked as
+changed, so that their problems will not be attributed erroneously to
+authors of previous versions.
+
+  Some devices are designed to deny users access to install or run
+modified versions of the software inside them, although the manufacturer
+can do so.  This is fundamentally incompatible with the aim of
+protecting users' freedom to change the software.  The systematic
+pattern of such abuse occurs in the area of products for individuals to
+use, which is precisely where it is most unacceptable.  Therefore, we
+have designed this version of the GPL to prohibit the practice for those
+products.  If such problems arise substantially in other domains, we
+stand ready to extend this provision to those domains in future versions
+of the GPL, as needed to protect the freedom of users.
+
+  Finally, every program is threatened constantly by software patents.
+States should not allow patents to restrict development and use of
+software on general-purpose computers, but in those that do, we wish to
+avoid the special danger that patents applied to a free program could
+make it effectively proprietary.  To prevent this, the GPL assures that
+patents cannot be used to render the program non-free.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                       TERMS AND CONDITIONS
+
+  0. Definitions.
+
+  "This License" refers to version 3 of the GNU General Public License.
+
+  "Copyright" also means copyright-like laws that apply to other kinds of
+works, such as semiconductor masks.
+
+  "The Program" refers to any copyrightable work licensed under this
+License.  Each licensee is addressed as "you".  "Licensees" and
+"recipients" may be individuals or organizations.
+
+  To "modify" a work means to copy from or adapt all or part of the work
+in a fashion requiring copyright permission, other than the making of an
+exact copy.  The resulting work is called a "modified version" of the
+earlier work or a work "based on" the earlier work.
+
+  A "covered work" means either the unmodified Program or a work based
+on the Program.
+
+  To "propagate" a work means to do anything with it that, without
+permission, would make you directly or secondarily liable for
+infringement under applicable copyright law, except executing it on a
+computer or modifying a private copy.  Propagation includes copying,
+distribution (with or without modification), making available to the
+public, and in some countries other activities as well.
+
+  To "convey" a work means any kind of propagation that enables other
+parties to make or receive copies.  Mere interaction with a user through
+a computer network, with no transfer of a copy, is not conveying.
+
+  An interactive user interface displays "Appropriate Legal Notices"
+to the extent that it includes a convenient and prominently visible
+feature that (1) displays an appropriate copyright notice, and (2)
+tells the user that there is no warranty for the work (except to the
+extent that warranties are provided), that licensees may convey the
+work under this License, and how to view a copy of this License.  If
+the interface presents a list of user commands or options, such as a
+menu, a prominent item in the list meets this criterion.
+
+  1. Source Code.
+
+  The "source code" for a work means the preferred form of the work
+for making modifications to it.  "Object code" means any non-source
+form of a work.
+
+  A "Standard Interface" means an interface that either is an official
+standard defined by a recognized standards body, or, in the case of
+interfaces specified for a particular programming language, one that
+is widely used among developers working in that language.
+
+  The "System Libraries" of an executable work include anything, other
+than the work as a whole, that (a) is included in the normal form of
+packaging a Major Component, but which is not part of that Major
+Component, and (b) serves only to enable use of the work with that
+Major Component, or to implement a Standard Interface for which an
+implementation is available to the public in source code form.  A
+"Major Component", in this context, means a major essential component
+(kernel, window system, and so on) of the specific operating system
+(if any) on which the executable work runs, or a compiler used to
+produce the work, or an object code interpreter used to run it.
+
+  The "Corresponding Source" for a work in object code form means all
+the source code needed to generate, install, and (for an executable
+work) run the object code and to modify the work, including scripts to
+control those activities.  However, it does not include the work's
+System Libraries, or general-purpose tools or generally available free
+programs which are used unmodified in performing those activities but
+which are not part of the work.  For example, Corresponding Source
+includes interface definition files associated with source files for
+the work, and the source code for shared libraries and dynamically
+linked subprograms that the work is specifically designed to require,
+such as by intimate data communication or control flow between those
+subprograms and other parts of the work.
+
+  The Corresponding Source need not include anything that users
+can regenerate automatically from other parts of the Corresponding
+Source.
+
+  The Corresponding Source for a work in source code form is that
+same work.
+
+  2. Basic Permissions.
+
+  All rights granted under this License are granted for the term of
+copyright on the Program, and are irrevocable provided the stated
+conditions are met.  This License explicitly affirms your unlimited
+permission to run the unmodified Program.  The output from running a
+covered work is covered by this License only if the output, given its
+content, constitutes a covered work.  This License acknowledges your
+rights of fair use or other equivalent, as provided by copyright law.
+
+  You may make, run and propagate covered works that you do not
+convey, without conditions so long as your license otherwise remains
+in force.  You may convey covered works to others for the sole purpose
+of having them make modifications exclusively for you, or provide you
+with facilities for running those works, provided that you comply with
+the terms of this License in conveying all material for which you do
+not control copyright.  Those thus making or running the covered works
+for you must do so exclusively on your behalf, under your direction
+and control, on terms that prohibit them from making any copies of
+your copyrighted material outside their relationship with you.
+
+  Conveying under any other circumstances is permitted solely under
+the conditions stated below.  Sublicensing is not allowed; section 10
+makes it unnecessary.
+
+  3. Protecting Users' Legal Rights From Anti-Circumvention Law.
+
+  No covered work shall be deemed part of an effective technological
+measure under any applicable law fulfilling obligations under article
+11 of the WIPO copyright treaty adopted on 20 December 1996, or
+similar laws prohibiting or restricting circumvention of such
+measures.
+
+  When you convey a covered work, you waive any legal power to forbid
+circumvention of technological measures to the extent such circumvention
+is effected by exercising rights under this License with respect to
+the covered work, and you disclaim any intention to limit operation or
+modification of the work as a means of enforcing, against the work's
+users, your or third parties' legal rights to forbid circumvention of
+technological measures.
+
+  4. Conveying Verbatim Copies.
+
+  You may convey verbatim copies of the Program's source code as you
+receive it, in any medium, provided that you conspicuously and
+appropriately publish on each copy an appropriate copyright notice;
+keep intact all notices stating that this License and any
+non-permissive terms added in accord with section 7 apply to the code;
+keep intact all notices of the absence of any warranty; and give all
+recipients a copy of this License along with the Program.
+
+  You may charge any price or no price for each copy that you convey,
+and you may offer support or warranty protection for a fee.
+
+  5. Conveying Modified Source Versions.
+
+  You may convey a work based on the Program, or the modifications to
+produce it from the Program, in the form of source code under the
+terms of section 4, provided that you also meet all of these conditions:
+
+    a) The work must carry prominent notices stating that you modified
+    it, and giving a relevant date.
+
+    b) The work must carry prominent notices stating that it is
+    released under this License and any conditions added under section
+    7.  This requirement modifies the requirement in section 4 to
+    "keep intact all notices".
+
+    c) You must license the entire work, as a whole, under this
+    License to anyone who comes into possession of a copy.  This
+    License will therefore apply, along with any applicable section 7
+    additional terms, to the whole of the work, and all its parts,
+    regardless of how they are packaged.  This License gives no
+    permission to license the work in any other way, but it does not
+    invalidate such permission if you have separately received it.
+
+    d) If the work has interactive user interfaces, each must display
+    Appropriate Legal Notices; however, if the Program has interactive
+    interfaces that do not display Appropriate Legal Notices, your
+    work need not make them do so.
+
+  A compilation of a covered work with other separate and independent
+works, which are not by their nature extensions of the covered work,
+and which are not combined with it such as to form a larger program,
+in or on a volume of a storage or distribution medium, is called an
+"aggregate" if the compilation and its resulting copyright are not
+used to limit the access or legal rights of the compilation's users
+beyond what the individual works permit.  Inclusion of a covered work
+in an aggregate does not cause this License to apply to the other
+parts of the aggregate.
+
+  6. Conveying Non-Source Forms.
+
+  You may convey a covered work in object code form under the terms
+of sections 4 and 5, provided that you also convey the
+machine-readable Corresponding Source under the terms of this License,
+in one of these ways:
+
+    a) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by the
+    Corresponding Source fixed on a durable physical medium
+    customarily used for software interchange.
+
+    b) Convey the object code in, or embodied in, a physical product
+    (including a physical distribution medium), accompanied by a
+    written offer, valid for at least three years and valid for as
+    long as you offer spare parts or customer support for that product
+    model, to give anyone who possesses the object code either (1) a
+    copy of the Corresponding Source for all the software in the
+    product that is covered by this License, on a durable physical
+    medium customarily used for software interchange, for a price no
+    more than your reasonable cost of physically performing this
+    conveying of source, or (2) access to copy the
+    Corresponding Source from a network server at no charge.
+
+    c) Convey individual copies of the object code with a copy of the
+    written offer to provide the Corresponding Source.  This
+    alternative is allowed only occasionally and noncommercially, and
+    only if you received the object code with such an offer, in accord
+    with subsection 6b.
+
+    d) Convey the object code by offering access from a designated
+    place (gratis or for a charge), and offer equivalent access to the
+    Corresponding Source in the same way through the same place at no
+    further charge.  You need not require recipients to copy the
+    Corresponding Source along with the object code.  If the place to
+    copy the object code is a network server, the Corresponding Source
+    may be on a different server (operated by you or a third party)
+    that supports equivalent copying facilities, provided you maintain
+    clear directions next to the object code saying where to find the
+    Corresponding Source.  Regardless of what server hosts the
+    Corresponding Source, you remain obligated to ensure that it is
+    available for as long as needed to satisfy these requirements.
+
+    e) Convey the object code using peer-to-peer transmission, provided
+    you inform other peers where the object code and Corresponding
+    Source of the work are being offered to the general public at no
+    charge under subsection 6d.
+
+  A separable portion of the object code, whose source code is excluded
+from the Corresponding Source as a System Library, need not be
+included in conveying the object code work.
+
+  A "User Product" is either (1) a "consumer product", which means any
+tangible personal property which is normally used for personal, family,
+or household purposes, or (2) anything designed or sold for incorporation
+into a dwelling.  In determining whether a product is a consumer product,
+doubtful cases shall be resolved in favor of coverage.  For a particular
+product received by a particular user, "normally used" refers to a
+typical or common use of that class of product, regardless of the status
+of the particular user or of the way in which the particular user
+actually uses, or expects or is expected to use, the product.  A product
+is a consumer product regardless of whether the product has substantial
+commercial, industrial or non-consumer uses, unless such uses represent
+the only significant mode of use of the product.
+
+  "Installation Information" for a User Product means any methods,
+procedures, authorization keys, or other information required to install
+and execute modified versions of a covered work in that User Product from
+a modified version of its Corresponding Source.  The information must
+suffice to ensure that the continued functioning of the modified object
+code is in no case prevented or interfered with solely because
+modification has been made.
+
+  If you convey an object code work under this section in, or with, or
+specifically for use in, a User Product, and the conveying occurs as
+part of a transaction in which the right of possession and use of the
+User Product is transferred to the recipient in perpetuity or for a
+fixed term (regardless of how the transaction is characterized), the
+Corresponding Source conveyed under this section must be accompanied
+by the Installation Information.  But this requirement does not apply
+if neither you nor any third party retains the ability to install
+modified object code on the User Product (for example, the work has
+been installed in ROM).
+
+  The requirement to provide Installation Information does not include a
+requirement to continue to provide support service, warranty, or updates
+for a work that has been modified or installed by the recipient, or for
+the User Product in which it has been modified or installed.  Access to a
+network may be denied when the modification itself materially and
+adversely affects the operation of the network or violates the rules and
+protocols for communication across the network.
+
+  Corresponding Source conveyed, and Installation Information provided,
+in accord with this section must be in a format that is publicly
+documented (and with an implementation available to the public in
+source code form), and must require no special password or key for
+unpacking, reading or copying.
+
+  7. Additional Terms.
+
+  "Additional permissions" are terms that supplement the terms of this
+License by making exceptions from one or more of its conditions.
+Additional permissions that are applicable to the entire Program shall
+be treated as though they were included in this License, to the extent
+that they are valid under applicable law.  If additional permissions
+apply only to part of the Program, that part may be used separately
+under those permissions, but the entire Program remains governed by
+this License without regard to the additional permissions.
+
+  When you convey a copy of a covered work, you may at your option
+remove any additional permissions from that copy, or from any part of
+it.  (Additional permissions may be written to require their own
+removal in certain cases when you modify the work.)  You may place
+additional permissions on material, added by you to a covered work,
+for which you have or can give appropriate copyright permission.
+
+  Notwithstanding any other provision of this License, for material you
+add to a covered work, you may (if authorized by the copyright holders of
+that material) supplement the terms of this License with terms:
+
+    a) Disclaiming warranty or limiting liability differently from the
+    terms of sections 15 and 16 of this License; or
+
+    b) Requiring preservation of specified reasonable legal notices or
+    author attributions in that material or in the Appropriate Legal
+    Notices displayed by works containing it; or
+
+    c) Prohibiting misrepresentation of the origin of that material, or
+    requiring that modified versions of such material be marked in
+    reasonable ways as different from the original version; or
+
+    d) Limiting the use for publicity purposes of names of licensors or
+    authors of the material; or
+
+    e) Declining to grant rights under trademark law for use of some
+    trade names, trademarks, or service marks; or
+
+    f) Requiring indemnification of licensors and authors of that
+    material by anyone who conveys the material (or modified versions of
+    it) with contractual assumptions of liability to the recipient, for
+    any liability that these contractual assumptions directly impose on
+    those licensors and authors.
+
+  All other non-permissive additional terms are considered "further
+restrictions" within the meaning of section 10.  If the Program as you
+received it, or any part of it, contains a notice stating that it is
+governed by this License along with a term that is a further
+restriction, you may remove that term.  If a license document contains
+a further restriction but permits relicensing or conveying under this
+License, you may add to a covered work material governed by the terms
+of that license document, provided that the further restriction does
+not survive such relicensing or conveying.
+
+  If you add terms to a covered work in accord with this section, you
+must place, in the relevant source files, a statement of the
+additional terms that apply to those files, or a notice indicating
+where to find the applicable terms.
+
+  Additional terms, permissive or non-permissive, may be stated in the
+form of a separately written license, or stated as exceptions;
+the above requirements apply either way.
+
+  8. Termination.
+
+  You may not propagate or modify a covered work except as expressly
+provided under this License.  Any attempt otherwise to propagate or
+modify it is void, and will automatically terminate your rights under
+this License (including any patent licenses granted under the third
+paragraph of section 11).
+
+  However, if you cease all violation of this License, then your
+license from a particular copyright holder is reinstated (a)
+provisionally, unless and until the copyright holder explicitly and
+finally terminates your license, and (b) permanently, if the copyright
+holder fails to notify you of the violation by some reasonable means
+prior to 60 days after the cessation.
+
+  Moreover, your license from a particular copyright holder is
+reinstated permanently if the copyright holder notifies you of the
+violation by some reasonable means, this is the first time you have
+received notice of violation of this License (for any work) from that
+copyright holder, and you cure the violation prior to 30 days after
+your receipt of the notice.
+
+  Termination of your rights under this section does not terminate the
+licenses of parties who have received copies or rights from you under
+this License.  If your rights have been terminated and not permanently
+reinstated, you do not qualify to receive new licenses for the same
+material under section 10.
+
+  9. Acceptance Not Required for Having Copies.
+
+  You are not required to accept this License in order to receive or
+run a copy of the Program.  Ancillary propagation of a covered work
+occurring solely as a consequence of using peer-to-peer transmission
+to receive a copy likewise does not require acceptance.  However,
+nothing other than this License grants you permission to propagate or
+modify any covered work.  These actions infringe copyright if you do
+not accept this License.  Therefore, by modifying or propagating a
+covered work, you indicate your acceptance of this License to do so.
+
+  10. Automatic Licensing of Downstream Recipients.
+
+  Each time you convey a covered work, the recipient automatically
+receives a license from the original licensors, to run, modify and
+propagate that work, subject to this License.  You are not responsible
+for enforcing compliance by third parties with this License.
+
+  An "entity transaction" is a transaction transferring control of an
+organization, or substantially all assets of one, or subdividing an
+organization, or merging organizations.  If propagation of a covered
+work results from an entity transaction, each party to that
+transaction who receives a copy of the work also receives whatever
+licenses to the work the party's predecessor in interest had or could
+give under the previous paragraph, plus a right to possession of the
+Corresponding Source of the work from the predecessor in interest, if
+the predecessor has it or can get it with reasonable efforts.
+
+  You may not impose any further restrictions on the exercise of the
+rights granted or affirmed under this License.  For example, you may
+not impose a license fee, royalty, or other charge for exercise of
+rights granted under this License, and you may not initiate litigation
+(including a cross-claim or counterclaim in a lawsuit) alleging that
+any patent claim is infringed by making, using, selling, offering for
+sale, or importing the Program or any portion of it.
+
+  11. Patents.
+
+  A "contributor" is a copyright holder who authorizes use under this
+License of the Program or a work on which the Program is based.  The
+work thus licensed is called the contributor's "contributor version".
+
+  A contributor's "essential patent claims" are all patent claims
+owned or controlled by the contributor, whether already acquired or
+hereafter acquired, that would be infringed by some manner, permitted
+by this License, of making, using, or selling its contributor version,
+but do not include claims that would be infringed only as a
+consequence of further modification of the contributor version.  For
+purposes of this definition, "control" includes the right to grant
+patent sublicenses in a manner consistent with the requirements of
+this License.
+
+  Each contributor grants you a non-exclusive, worldwide, royalty-free
+patent license under the contributor's essential patent claims, to
+make, use, sell, offer for sale, import and otherwise run, modify and
+propagate the contents of its contributor version.
+
+  In the following three paragraphs, a "patent license" is any express
+agreement or commitment, however denominated, not to enforce a patent
+(such as an express permission to practice a patent or covenant not to
+sue for patent infringement).  To "grant" such a patent license to a
+party means to make such an agreement or commitment not to enforce a
+patent against the party.
+
+  If you convey a covered work, knowingly relying on a patent license,
+and the Corresponding Source of the work is not available for anyone
+to copy, free of charge and under the terms of this License, through a
+publicly available network server or other readily accessible means,
+then you must either (1) cause the Corresponding Source to be so
+available, or (2) arrange to deprive yourself of the benefit of the
+patent license for this particular work, or (3) arrange, in a manner
+consistent with the requirements of this License, to extend the patent
+license to downstream recipients.  "Knowingly relying" means you have
+actual knowledge that, but for the patent license, your conveying the
+covered work in a country, or your recipient's use of the covered work
+in a country, would infringe one or more identifiable patents in that
+country that you have reason to believe are valid.
+
+  If, pursuant to or in connection with a single transaction or
+arrangement, you convey, or propagate by procuring conveyance of, a
+covered work, and grant a patent license to some of the parties
+receiving the covered work authorizing them to use, propagate, modify
+or convey a specific copy of the covered work, then the patent license
+you grant is automatically extended to all recipients of the covered
+work and works based on it.
+
+  A patent license is "discriminatory" if it does not include within
+the scope of its coverage, prohibits the exercise of, or is
+conditioned on the non-exercise of one or more of the rights that are
+specifically granted under this License.  You may not convey a covered
+work if you are a party to an arrangement with a third party that is
+in the business of distributing software, under which you make payment
+to the third party based on the extent of your activity of conveying
+the work, and under which the third party grants, to any of the
+parties who would receive the covered work from you, a discriminatory
+patent license (a) in connection with copies of the covered work
+conveyed by you (or copies made from those copies), or (b) primarily
+for and in connection with specific products or compilations that
+contain the covered work, unless you entered into that arrangement,
+or that patent license was granted, prior to 28 March 2007.
+
+  Nothing in this License shall be construed as excluding or limiting
+any implied license or other defenses to infringement that may
+otherwise be available to you under applicable patent law.
+
+  12. No Surrender of Others' Freedom.
+
+  If conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot convey a
+covered work so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you may
+not convey it at all.  For example, if you agree to terms that obligate you
+to collect a royalty for further conveying from those to whom you convey
+the Program, the only way you could satisfy both those terms and this
+License would be to refrain entirely from conveying the Program.
+
+  13. Use with the GNU Affero General Public License.
+
+  Notwithstanding any other provision of this License, you have
+permission to link or combine any covered work with a work licensed
+under version 3 of the GNU Affero General Public License into a single
+combined work, and to convey the resulting work.  The terms of this
+License will continue to apply to the part which is the covered work,
+but the special requirements of the GNU Affero General Public License,
+section 13, concerning interaction through a network will apply to the
+combination as such.
+
+  14. Revised Versions of this License.
+
+  The Free Software Foundation may publish revised and/or new versions of
+the GNU General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+  Each version is given a distinguishing version number.  If the
+Program specifies that a certain numbered version of the GNU General
+Public License "or any later version" applies to it, you have the
+option of following the terms and conditions either of that numbered
+version or of any later version published by the Free Software
+Foundation.  If the Program does not specify a version number of the
+GNU General Public License, you may choose any version ever published
+by the Free Software Foundation.
+
+  If the Program specifies that a proxy can decide which future
+versions of the GNU General Public License can be used, that proxy's
+public statement of acceptance of a version permanently authorizes you
+to choose that version for the Program.
+
+  Later license versions may give you additional or different
+permissions.  However, no additional obligations are imposed on any
+author or copyright holder as a result of your choosing to follow a
+later version.
+
+  15. Disclaimer of Warranty.
+
+  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY
+APPLICABLE LAW.  EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT
+HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY
+OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE.  THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM
+IS WITH YOU.  SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF
+ALL NECESSARY SERVICING, REPAIR OR CORRECTION.
+
+  16. Limitation of Liability.
+
+  IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS
+THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING OUT OF THE
+USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED TO LOSS OF
+DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY YOU OR THIRD
+PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER PROGRAMS),
+EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGES.
+
+  17. Interpretation of Sections 15 and 16.
+
+  If the disclaimer of warranty and limitation of liability provided
+above cannot be given local legal effect according to their terms,
+reviewing courts shall apply local law that most closely approximates
+an absolute waiver of all civil liability in connection with the
+Program, unless a warranty or assumption of liability accompanies a
+copy of the Program in return for a fee.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+state the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+    &lt;one line to give the program's name and a brief idea of what it does.&gt;
+    Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.
+
+Also add information on how to contact you by electronic and paper mail.
+
+  If the program does terminal interaction, make it output a short
+notice like this when it starts in an interactive mode:
+
+    &lt;program&gt;  Copyright (C) &lt;year&gt;  &lt;name of author&gt;
+    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, your program's commands
+might be different; for a GUI interface, you would use an "about box".
+
+  You should also get your employer (if you work as a programmer) or school,
+if any, to sign a "copyright disclaimer" for the program, if necessary.
+For more information on this, and how to apply and follow the GNU GPL, see
+&lt;https://www.gnu.org/licenses/&gt;.
+
+  The GNU General Public License does not permit incorporating your program
+into proprietary programs.  If your program is a subroutine library, you
+may consider it more useful to permit linking proprietary applications with
+the library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.  But first, please read
+&lt;https://www.gnu.org/licenses/why-not-lgpl.html&gt;.
+</pre></template>
+<noscript>请启用 JavaScript，并使用内置的 SyncPilot.html。</noscript>
+<script>/* The two repeated 16-bit sync words are compared in phase. No RF timing model. */
+const SyncAnalysis = (() => {
+  "use strict";
+  const FACTORY = 50024, LAST = 65535, N = 100;
+  const pop = new Uint8Array(65536);
+  for (let x=1; x<=LAST; x++) pop[x] = pop[x>>1]+(x&1);
+  const word = (k,id) => Math.floor(k/(id+1));
+  const words = k => Array.from({length:N}, (_,i)=>word(k,i));
+  const stock = words(FACTORY);
+  const valid = k => Number.isInteger(k) && k>=8190 && k<=LAST && new Set(words(k)).size===N;
+  function validateIDs(ids) {
+    if (!Array.isArray(ids) || !ids.length || ids.length>N || new Set(ids).size!==ids.length ||
+        ids.some(i=>!Number.isInteger(i) || i<0 || i>=N)) throw Error("请填写互不重复的无线 ID，范围为 0–99。");
+  }
+  function nearest(x, table, skip=-1) {
+    let min=17, match=[];
+    for(let i=0; i<N; i++) if (i!==skip) {
+      const d = pop[x^table[i]];
+      if (d<min) {min=d; match=[i];}
+      else if(d===min) match.push(i);
+    }
+    return {min, match};
+  }
+  // A short-period word or preamble-like word deserves separate bench testing.
+  function shape(v) {
+    const run=Math.max(...v.toString(2).padStart(16,"0").match(/0+|1+/g).map(x=>x.length));
+    const pattern=Math.min(pop[v^0xaaaa],pop[v^0x5555]);
+    return {run, pattern, caution:run>=12 || pattern<=1 || (v&255)===(v>>8)};
+  }
+  function inspect(k) {
+    if(!Number.isInteger(k)||k<1||k>LAST) throw Error("常数需为 1–65535 的整数。");
+    const w=words(k), rows=[];
+    let exact=0, close=0, internal=0, repeats=0;
+    for(let id=0;id<N;id++) {
+      const x=w[id], external=nearest(x,stock), local=nearest(x,w,id);
+      if(external.min===0) exact++;
+      if(external.min===1) close++;
+      for(let j=0;j<id;j++) {
+        if(w[j]===x) repeats++;
+        else if(pop[w[j]^x]===1) internal++;
+      }
+      rows.push({id,x,external,local,shape:shape(x),min:Math.min(external.min,local.min)});
+    }
+    return {k,rows,exact,close,internal,repeats,valid:valid(k)};
+  }
+
+  // Only records that keep 100 different words with zero exact OEM matches
+  // enter the automatic ranking. Cache distances to the closest factory ID.
+  let candidates;
+  function catalogue() {
+    if(candidates) return candidates;
+    const dist=new Uint8Array(65536).fill(17);
+    for(let i=0;i<=LAST;i++) for(let j=0;j<N;j++) {
+      const v=pop[i^stock[j]];
+      if(v<dist[i]) dist[i]=v;
+    }
+    const result=[], w=new Uint16Array(N);
+    let unique=0;
+    for(let k=8190;k<=LAST;k++) {
+      let exact=false, close=0, distinct=true;
+      for(let i=0;i<N;i++) {
+        const x=w[i]=word(k,i);
+        if(i && x===w[i-1]) {distinct=false;break;}
+        if(!dist[x]) exact=true;
+        if(dist[x]===1) close++;
+      }
+      if(!distinct) continue;
+      unique++;
+      if(exact) continue;
+      let internal=0;
+      const local=new Uint8Array(N).fill(17), ext=new Uint8Array(N);
+      for(let i=0;i<N;i++) {
+        ext[i]=dist[w[i]];
+        for(let j=0;j<i;j++) {
+          const d=pop[w[i]^w[j]];
+          if(d===1) internal++;
+          if(d<local[i]) local[i]=d;
+          if(d<local[j]) local[j]=d;
+        }
+      }
+      result.push({k,close,internal,local,ext});
+    }
+    return candidates={unique, result};
+  }
+  function recommend(ids) {
+    validateIDs(ids);
+    const {result}=catalogue();
+    const ranked=result.map(r=>{
+      const distances=ids.map(id=>Math.min(r.ext[id],r.local[id]));
+      const safe=distances.filter(v=>v>=2).length;
+      const quality=ids.map(id=>shape(word(r.k,id)).caution?0:1);
+      // Prefer covering all requested IDs. When coverage is impossible,
+      // prefer protecting earlier entries before comparing overall coverage.
+      const rank=[+(safe===ids.length),...distances.map(x=>+(x>=2)),
+        ...quality,...distances, ...ids.map(i=>r.ext[i]), -r.close-r.internal, -r.close];
+      return {k:r.k,rank};
+    });
+    ranked.sort((a,b)=>{
+      for(let i=0;i<a.rank.length;i++) if(a.rank[i]!==b.rank[i]) return b.rank[i]-a.rank[i];
+      return a.k-b.k;
+    });
+    return ranked.map(r=>r.k);
+  }
+  // Distribute independent users among strong alternatives. Preserve coverage for
+  // each priority and avoid choosing adjacent words for the first priority.
+  function shortlist(ids,ranked) {
+    const records = new Map(catalogue().result.map(r=>[r.k,r]));
+    const distance=(k,id)=>Math.min(records.get(k).ext[id],records.get(k).local[id]);
+    const top=ranked[0], chosen=[], first=[];
+    const thresholds=ids.map(id=>Math.min(3,distance(top,id)));
+    const caution=ids.map(id=>shape(word(top,id)).caution);
+    for(const k of ranked.slice(0,128)){
+      const x=word(k,ids[0]);
+      if(first.some(v=>pop[v^x]<2)) continue;
+      if(ids.some((id,i)=>distance(k,id)<thresholds[i] || (!caution[i] && shape(word(k,id)).caution))) continue;
+      first.push(x); chosen.push(k);
+      if(chosen.length===32) break;
+    }
+    return chosen;
+  }
+  return {FACTORY,LAST,word,words,stock,valid,inspect,validateIDs,recommend,shortlist,
+    stats:()=>({unique:catalogue().unique,candidates:catalogue().result.length})};
+})();
+if(typeof module!=="undefined")module.exports=SyncAnalysis;
+
+/* All changes take place in a copy, only after exact profile recognition. */
+const SyncFirmware = ((analysis) => {
+  "use strict";
+  const {FACTORY}=analysis;
+  const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,"0")).join("");
+  function check(test,reason){if(!test) throw Error(reason);}
+  async function sha(data) {
+    check(globalThis.crypto?.subtle, "浏览器无法校验 SHA-256。请用新版 Chrome 或 Edge 打开本地 HTML。");
+    return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", data)));
+  }
+  // RFC 1321 file digest for the known G3 trailer format only.
+  const mdK=Int32Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*4294967296));
+  const rot=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  function md5(bytes){
+    const len=bytes.length, pad=new Uint8Array((len+72)&~63);
+    pad.set(bytes); pad[len]=128;
+    const view=new DataView(pad.buffer);
+    view.setUint32(pad.length-8,len*8,true);
+    const state=new Int32Array([0x67452301,0xefcdab89,0x98badcfe,0x10325476]);
+    for(let pos=0;pos<pad.length;pos+=64){
+      let [a,b,c,d]=state;
+      for(let i=0;i<64;i++){
+        let g,f;
+        if(i<16){ f=(b&c)|(~b&d);g=i; }
+        else if(i<32){ f=(d&b)|(~d&c);g=(5*i+1)&15; }
+        else if(i<48){ f=b^c^d;g=(3*i+5)&15; }
+        else { f=c^(b|~d);g=(7*i)&15; }
+        const r=rot[(i>>4)*4+(i&3)];
+        const x=(a+f+mdK[i]+view.getInt32(pos+g*4,true))|0;
+        const next=(b+((x<<r)|(x>>>(32-r))))|0;
+        a=d;d=c;c=b;b=next;
+      }
+      state[0]+=a;state[1]+=b;state[2]+=c;state[3]+=d;
+    }
+    const result=new DataView(new ArrayBuffer(16));
+    state.forEach((v,i)=>result.setInt32(i*4,v,true));
+    return new Uint8Array(result.buffer);
+  }
+  function read(d,[p,type]){
+    if(type==="pool"){
+      check(!d[p+2]&&!d[p+3],"常量池格式不匹配。");
+      return d[p]|(d[p+1]<<8);
+    }
+    check(type==="movw" && (d[p]&240)===64 && (d[p+1]&251)===242 && d[p+3]<128,"指令不匹配。");
+    return ((d[p]&15)<<12)|((d[p+1]&4)<<9)|((d[p+3]&112)<<4)|d[p+2];
+  }
+  function write(d,[p,type],k){
+    if(type==="pool"){d[p]=k&255; d[p+1]=k>>8; return;}
+    d[p]=64|(k>>12);
+    d[p+1]=242|((k>>9)&4);
+    d[p+2]=k&255;
+    d[p+3]=(d[p+3]&15)|((k>>4)&112);
+  }
+  function withConstant(d,profile,k){
+    const copy=Uint8Array.from(d);
+    for(const site of profile.sites) write(copy,site,k);
+    if(profile.tail) copy.set(md5(copy.subarray(0,profile.tail)),profile.tail);
+    return copy;
+  }
+  async function identify(d,profiles){
+    check(d instanceof Uint8Array && d.length>0,"文件为空或不可读。");
+    const possible=profiles.filter(p=>p.size===d.length);
+    check(possible.length,"文件大小不匹配。请使用支持列表中的原厂 BIN。");
+    const hash=await sha(d);
+    for(const p of possible){
+      if(p.tail && hex(md5(d.subarray(0,p.tail)))!==hex(d.subarray(p.tail,p.tail+16)))continue;
+      let k;
+      try{
+        const codes=p.sites.map(s=>read(d,s));
+        if(!codes.every(x=>x===codes[0])) continue;
+        k=codes[0];
+      } catch {continue;}
+      if(hash===p.sha && k===FACTORY)return {profile:p,k,hash};
+      // Reconstitute the factory image and verify its entire SHA-256.
+      if(analysis.valid(k) && k!==FACTORY && await sha(withConstant(d,p,FACTORY))===p.sha)
+        return {profile:p,k,hash};
+    }
+    throw Error("未通过原厂指纹或尾部校验。请核对原厂版本，勿使用其他改版。");
+  }
+  async function convert(d,profiles,k){
+    check(analysis.valid(k),"常数超出范围或造成组内同步字重复。");
+    const before=await identify(d,profiles), p=before.profile;
+    const out=withConstant(d,p,k);
+    const after=await identify(out,[p]);
+    check(after.k===k && out.length===d.length,"输出回读失败。");
+    if(k===FACTORY)check(after.hash===p.sha,"恢复结果与原厂不同。");
+    const allowed=new Set();
+    for(const [a,t] of p.sites)for(let i=0;i<(t==="pool"?2:4);i++)allowed.add(a+i);
+    if(p.tail)for(let i=0;i<16;i++)allowed.add(p.tail+i);
+    let changes=0;
+    for(let i=0;i<d.length;i++)if(out[i]!==d[i]){
+      check(allowed.has(i),"检测到修改范围之外的变化。");changes++;
+    }
+    return {out,changes,hash:after.hash,profile:p,from:before.k,k,
+      name:p.name+(k===FACTORY?"":"_sync"+k)+".bin"};
+  }
+
+  // Store only the files explicitly provided by the user, with UTF-8 paths.
+  const table=Uint32Array.from({length:256},(_,n)=>{
+    for(let j=0;j<8;j++)n=n&1?0xedb88320^(n>>>1):n>>>1;
+    return n;
+  });
+  function zip(entries){
+    const local=[],central=[],encoder=new TextEncoder();
+    let offset=0,length=0;
+    for(const {name,out} of entries){
+      const fn=encoder.encode(name);
+      let crc=-1;
+      for(const v of out)crc=table[(crc^v)&255]^(crc>>>8);
+      const header=new DataView(new ArrayBuffer(30));
+      header.setUint32(0,0x04034b50,true);
+      header.setUint16(4,20,true);header.setUint16(6,2048,true);
+      header.setUint16(12,33,true);
+      header.setUint32(14,~crc,true);header.setUint32(18,out.length,true);
+      header.setUint32(22,out.length,true);header.setUint16(26,fn.length,true);
+      const index=new DataView(new ArrayBuffer(46));
+      index.setUint32(0,0x02014b50,true);index.setUint16(4,20,true);
+      new Uint8Array(index.buffer,6,26).set(new Uint8Array(header.buffer,4,26));
+      index.setUint32(42,offset,true);
+      local.push(header,fn,out);central.push(index,fn);
+      offset+=30+fn.length+out.length;length+=46+fn.length;
+    }
+    const end=new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true);
+    end.setUint16(8,entries.length,true);end.setUint16(10,entries.length,true);
+    end.setUint32(12,length,true);end.setUint32(16,offset,true);
+    return new Blob([...local,...central,end],{type:"application/zip"});
+  }
+  return {identify,convert,zip,sha,md5,hex};
+})(typeof module!=="undefined"?require("./analysis.js"):SyncAnalysis);
+if(typeof module!=="undefined")module.exports=SyncFirmware;
+</script>
+<script>const PROFILES=[{"name":"AD100Pro_通用_V1.2","size":50248,"sha":"3a3d3b917615bb20339f6c355ebe66d8d94e8199509c1e820007542c1ebf4e7c","tail":0,"sites":[[34700,"pool"]],"preserve433":false},{"name":"AD1200Pro_通用_V1.2","size":71220,"sha":"10568f9f98dbfc638e5bbcd916a31cb24edea0664e80c1e0c6ee4e0df5c44d98","tail":0,"sites":[[39928,"pool"]],"preserve433":false},{"name":"AD200Pro_Version A_V1.6","size":45636,"sha":"7cf66503f996e45348538b43aacb081bf2448d34e5cb02e8086c5cdfba7b7b2a","tail":0,"sites":[[35288,"pool"]],"preserve433":false},{"name":"AD200Pro_无 Version A_V1.6","size":46380,"sha":"fc0f77f1eb1c9f9d6f1f96d15daa5722ae33a57fceffe1da02739530dd798bd0","tail":0,"sites":[[35296,"pool"]],"preserve433":false},{"name":"AD200ProII_通用_V1.05","size":387248,"sha":"30783860ede87b4bd30678cf820a8f2f6e0d8bc505344d42de1d3561c69f400b","tail":0,"sites":[[53798,"movw"]],"preserve433":true},{"name":"AD300Pro_通用_V1.3","size":44220,"sha":"e3be6a63581adb2b3d3225286706ee14d185f8a8ddd18c50ea50069a98765932","tail":0,"sites":[[34172,"pool"]],"preserve433":false},{"name":"AD300ProII_通用_V1.05","size":423504,"sha":"04ce6640f12da299bb205165900fa09228f5352e26184bef778b267fa5a718b3","tail":0,"sites":[[68612,"movw"]],"preserve433":true},{"name":"AD400Pro_通用_V1.5","size":72992,"sha":"7eea75d17dea9d0ab8345ea4410148305ffb755b241132e3c5facd936a429dcb","tail":0,"sites":[[39728,"pool"]],"preserve433":false},{"name":"AD400ProII_通用_V1.21","size":422012,"sha":"627081f7e06caa2a66120f9f0628823779b3197beb33c6118ca295f22f129112","tail":0,"sites":[[69792,"movw"]],"preserve433":true},{"name":"AD600BMII_通用_V1.06","size":407280,"sha":"3ef3f07671c04d146811e4366a9d52df0587607b08c1febd9ea610e2048233e0","tail":0,"sites":[[61020,"movw"]],"preserve433":true},{"name":"AD600ProII_通用_V1.13","size":416116,"sha":"388518e9d8ef666dde5d36d8a70aa2038ee50ba535705c0390284a6fd3868c0e","tail":0,"sites":[[68304,"movw"]],"preserve433":true},{"name":"iT30Pro_C_V1.02","size":688172,"sha":"2d52743d84fe6f23eb4fefae8a426e56eeee9b1ec02ce28e84df06da26e36bed","tail":688128,"sites":[[51668,"movw"],[86966,"movw"]],"preserve433":false},{"name":"iT30Pro_F_V1.02","size":688172,"sha":"ab5ff861068a9e12b114a1c8bfac944b582773305b32876a3970fc883385525a","tail":688128,"sites":[[52416,"movw"],[86354,"movw"]],"preserve433":false},{"name":"iT30Pro_L_V1.01","size":688172,"sha":"c2ff69653a063d888b77bea478fd56461832b020e82600b18c6c935224d06820","tail":688128,"sites":[[51248,"movw"],[85218,"movw"]],"preserve433":false},{"name":"iT30Pro_N_V1.02","size":688172,"sha":"a6920833d267834e7ff41f537ce8b897bab47234013731ae79b4affcbf41847e","tail":688128,"sites":[[50204,"movw"],[84166,"movw"]],"preserve433":false},{"name":"iT30Pro_O_V1.01","size":688172,"sha":"e79a76931020e9ac15b10fe73706ff32571db577d284ad2bc08e2ca25347e8d1","tail":688128,"sites":[[51664,"movw"],[85858,"movw"]],"preserve433":false},{"name":"iT30Pro_S_V1.07","size":688182,"sha":"f54deb64665cadb4927bfdf74553402cd33b6f392c3e74a5129bc2377fd16f55","tail":688128,"sites":[[51204,"movw"],[87014,"movw"]],"preserve433":false},{"name":"P2400_通用_V2.7","size":86340,"sha":"fab545092583fc6bcd3ac5f5cb7436c9baf94b5a84d4654073477d89d387f4b3","tail":0,"sites":[[57936,"pool"]],"preserve433":false},{"name":"TT350_P_V1.2","size":46628,"sha":"6bbab90f9808fd0cfb18b650c888459af46c94c25b0242eb9c5d871c84965658","tail":0,"sites":[[36524,"pool"]],"preserve433":false},{"name":"V100_C_V1.11","size":1007224,"sha":"a3a3107a7198eca7a5b642b299f27e99ccb7f002c29e19f21b48f1b22def75cd","tail":0,"sites":[[49460,"movw"],[88474,"movw"]],"preserve433":false},{"name":"V100_F_V1.03","size":1002732,"sha":"fe92fbacce29e2ec22784371900f73bbe3e5052c49cc7e66845c276ab5fc7787","tail":0,"sites":[[53016,"movw"],[88666,"movw"]],"preserve433":false},{"name":"V100_N_V1.05","size":1015808,"sha":"f0c033412ac92a062c59f664fb933203c93386da3c80f405988ff4d421ee7b00","tail":0,"sites":[[50032,"movw"],[86182,"movw"]],"preserve433":false},{"name":"V100_O_V1.04","size":999956,"sha":"ed75d761ba9ddc52f9bbc8855480a75298de539f2f48582d0157390e85c3b732","tail":0,"sites":[[50292,"movw"],[85966,"movw"]],"preserve433":false},{"name":"V100_S_V1.06","size":1013192,"sha":"f11908d90e71f53fa5cf19329d27b330bffbe12ed5172376b5f82a1b977ecd02","tail":0,"sites":[[52368,"movw"],[89066,"movw"]],"preserve433":false},{"name":"V1_C_V2.0","size":88032,"sha":"4435dda84903cb97cfaf34f7eeb15ecb6168771d60b57da1c346e6a9ca36edfb","tail":0,"sites":[[61936,"pool"]],"preserve433":false},{"name":"V1_F_V1.3","size":79352,"sha":"8b84e5b631df274f7314271cf82419aabd8524e073a031bc1d94c2b32e76fe22","tail":0,"sites":[[57976,"pool"]],"preserve433":false},{"name":"V1_N_V1.6","size":77732,"sha":"496a4b867e2e455ae228874229e45d6fa7b6478d0cd4ebaa7040f77ba2f0365b","tail":0,"sites":[[56496,"pool"]],"preserve433":false},{"name":"V1_O_V1.3","size":75096,"sha":"9ed1c310f4f398a5bd55e9a0832f3e75fc84bc206eb8ea6f2cb80093c2acd2fe","tail":0,"sites":[[54440,"pool"]],"preserve433":false},{"name":"V1_P_V1.2","size":76432,"sha":"d2a1604af8125606d7cff46a4b6775be6263ef036e02f295ea562e4d957fe3e4","tail":0,"sites":[[56776,"pool"]],"preserve433":false},{"name":"V1_S_V1.8","size":78500,"sha":"87a0600046e1b7c2198a7ac8fac15959bb3a5d582edf44d8e0df38706dcb917a","tail":0,"sites":[[58128,"pool"]],"preserve433":false},{"name":"V1mid_N_V1.01","size":753706,"sha":"438f775317fb48c194eba8f2d572f62df660b23ecef0ce7bd56a032e0375a074","tail":753664,"sites":[[49596,"movw"],[86570,"movw"]],"preserve433":false},{"name":"V1Pro_C_V1.2","size":89932,"sha":"613ab0834694c34cd0802a12e11c9885be0d69df4b96006a5a9487f8e02c110c","tail":0,"sites":[[63784,"pool"]],"preserve433":false},{"name":"V1Pro_F_V1.1","size":82660,"sha":"7fed345cacb3767304f99e1cce362cabf7c48f4ee8349ebbf2e5592b8bd32aee","tail":0,"sites":[[60440,"pool"]],"preserve433":false},{"name":"V1Pro_N_V1.2","size":80828,"sha":"00cf8eb8e143bd594aed736428ba3bdc80d0488c5d2f04c08b86c714a9f8b024","tail":0,"sites":[[58832,"pool"]],"preserve433":false},{"name":"V1Pro_O_V1.1","size":78428,"sha":"dbb35727149594c62957659e3d423aa5689eb3517e3b4a2a4d4e5305f9d90e67","tail":0,"sites":[[56916,"pool"]],"preserve433":false},{"name":"V1Pro_S_V1.2","size":81732,"sha":"c655d98f744b362841219841fff869f2ff57053be6ff721c7298da0c7f7ce92a","tail":0,"sites":[[60436,"pool"]],"preserve433":false},{"name":"V480_C_V1.03","size":753705,"sha":"eb699a6e9b91036d2f28fcf7d45581d9f404d4a2025b274384f5ecb55eb47618","tail":753664,"sites":[[50008,"movw"],[90314,"movw"]],"preserve433":false},{"name":"V480_F_V1.03","size":753705,"sha":"84ca232f50a62ceb2d9b24017a3b447a7154bf63f6461ef546a30a6b29077ebf","tail":753664,"sites":[[52964,"movw"],[89686,"movw"]],"preserve433":false},{"name":"V480_N_V1.04","size":753705,"sha":"05c99d39df6b06c7f3918e2ce8be678ed4525069e38ccca29375050e8a4c2e37","tail":753664,"sites":[[50080,"movw"],[87410,"movw"]],"preserve433":false},{"name":"V480_O_V1.03","size":753705,"sha":"8363b98b347953716bbdaf331ec6873111012082139eee78f443708222ce358d","tail":753664,"sites":[[50224,"movw"],[86758,"movw"]],"preserve433":false},{"name":"V480_S_V1.03","size":753705,"sha":"5697f2778c237750ba16f6c5020090ceda26f31c859f133f900abdc52ce727ae","tail":753664,"sites":[[52228,"movw"],[90406,"movw"]],"preserve433":false},{"name":"V860III_C_V1.3","size":87612,"sha":"8530a7e85ce1098d64d72d7ea4a28f3fdfb489e3d39da49be1ffa166f6ba270d","tail":0,"sites":[[62236,"pool"]],"preserve433":false},{"name":"V860III_F_V1.1","size":80432,"sha":"7f83b9dac413f8d16b4838aff079ffb10b5056718b5c86482c3097ef227d5308","tail":0,"sites":[[58928,"pool"]],"preserve433":false},{"name":"V860III_N_V1.1","size":78584,"sha":"8237c55dc83153085c1d7090caf840ec744372807d52245a2362f88522974586","tail":0,"sites":[[57272,"pool"]],"preserve433":false},{"name":"V860III_O_V1.1","size":76080,"sha":"ee0fc201ef0b22a106ad6ecc86d36abc91743932beaa64a6fa672a9e45afafed","tail":0,"sites":[[55300,"pool"]],"preserve433":false},{"name":"V860III_S_V1.1","size":79300,"sha":"bdc8f3547808d121f15a6c58b9363c5792c957c2dce2a16b203276ab078d0b20","tail":0,"sites":[[58860,"pool"]],"preserve433":false},{"name":"X1R_C_V26","size":24024,"sha":"caceafa3695ecb6ca02743c80350d5d852974fde5c0556ef4985a9f89bc95559","tail":0,"sites":[[16688,"pool"]],"preserve433":false},{"name":"X1R_N_V22","size":25040,"sha":"7acda1a174715e2d04ccd3eacf6c26eac6857e811865bfdf08edc2c929833c82","tail":0,"sites":[[17112,"pool"]],"preserve433":false},{"name":"X1R_S_V05","size":23884,"sha":"fd9a48f69b6df59f99df97c803e767b6101a57ebb2856394e54d1c677bf913f3","tail":0,"sites":[[16660,"pool"]],"preserve433":false},{"name":"X2T_C Z01_V1.4","size":70172,"sha":"98b7c58ec4ccefdfd179e1ed18b9a622517ec8c4ca875a3f382ea71145b0d2eb","tail":0,"sites":[[41678,"movw"]],"preserve433":false},{"name":"X2T_C Z02_V1.01","size":79748,"sha":"d185e4101ad61422f2ac2bc9ee7ade1e6c245c6002361dfd50ed5f9e7b90210b","tail":79704,"sites":[[51328,"pool"]],"preserve433":false},{"name":"X2T_C 无 Z01_V1.4","size":73264,"sha":"81fe5ad50d9d97c1948c91c9b1037cf0d5fb68b0cd61a2c64eb84c426f2c8378","tail":0,"sites":[[46660,"pool"]],"preserve433":false},{"name":"X2T_F_V1.40","size":65428,"sha":"b9db231c8d11a35ea6c26c3ca51b3c77fa62e5dd4b432edb4d421c6c95f8cecf","tail":0,"sites":[[45104,"pool"]],"preserve433":false},{"name":"X2T_N Z01_V1.33","size":66900,"sha":"55b8f3562de277cdf91fa398b0bcb3a5f5b5d59265d2e6041d8891304baa7b7d","tail":0,"sites":[[38218,"movw"]],"preserve433":false},{"name":"X2T_N 无 Z01_V1.43","size":69064,"sha":"8c8b4832ca24a5fe4198fa30246c40cab6439d000ad3c6801c97dfb8778e72ed","tail":0,"sites":[[43204,"pool"]],"preserve433":false},{"name":"X2T_O_V1.3","size":58092,"sha":"ef518d14eff1870c3f88d8ea2fa7430a23813ec95537edb7c2dc44e948d32142","tail":0,"sites":[[40380,"pool"]],"preserve433":false},{"name":"X2T_P_V1.3","size":59700,"sha":"02a95365858abe80072639e4113b910b0c4e56bf94cb8a33f085627c2c9c55d1","tail":0,"sites":[[42348,"pool"]],"preserve433":false},{"name":"X2T_S Z01_V1.4","size":58628,"sha":"478476447ff8d55496180facf578662dcbf9a1af0cf21f79df048b7df0a76efc","tail":0,"sites":[[39162,"movw"]],"preserve433":false},{"name":"X2T_S 无 Z01_V1.4","size":62576,"sha":"5ef99293fb2182bd2b686e49b767b96384935efbd7a5a0323eae293d85f35c98","tail":0,"sites":[[44248,"pool"]],"preserve433":false},{"name":"X3_C_V1.38","size":1021468,"sha":"45fdd9522c432f4be60a470741d3e5c12a7ee629eb2b277aed5187639f85ef62","tail":0,"sites":[[65638,"movw"]],"preserve433":false},{"name":"X3_F_V1.21","size":1016340,"sha":"b6ae2e80a1ac053414f27eb77965661f8fdf8781b01922260e19c2dbe28c8889","tail":0,"sites":[[65358,"movw"]],"preserve433":false},{"name":"X3_L_V1.12","size":1013468,"sha":"c8b248f5ff5495c8c522908ebcea4d57fef8ac473e2b9989fdf41bde86ddfc2a","tail":0,"sites":[[65442,"movw"]],"preserve433":false},{"name":"X3_N_V1.27","size":1019248,"sha":"7bb6f844e2e4bfe2730f8d94c4a23ae56cd21767ad6b16cf2bee36311eb2bc5c","tail":0,"sites":[[65358,"movw"]],"preserve433":false},{"name":"X3_O_V1.09","size":1011672,"sha":"bf75182a1525695797ef405c35efa1a492af156d4a87e6a9f87773599e938396","tail":0,"sites":[[65302,"movw"]],"preserve433":false},{"name":"X3_S_V1.25","size":1012268,"sha":"3cd40ef3f91369d3147c538cf6745f9308d82e14ad94c9bad9c8f129e0753e4d","tail":0,"sites":[[65358,"movw"]],"preserve433":false},{"name":"X3Pro_C_V1.22","size":1941020,"sha":"2e2b8a3b5ff70e62c4acddc406b055ea2625e4833a213e81863f96c0da5a911b","tail":0,"sites":[[61510,"movw"]],"preserve433":false},{"name":"X3Pro_F_V1.08","size":1935892,"sha":"182ddff907ed7554492b477da10beb97616ec4d319b4ffe3d0b2de6a5d7cafa8","tail":0,"sites":[[61538,"movw"]],"preserve433":false},{"name":"X3Pro_N_V1.14","size":1938720,"sha":"33b4c23add2be953e98f543a408ea182daea10bbc25ba57acd4964c6f66d0e56","tail":0,"sites":[[61474,"movw"]],"preserve433":false},{"name":"X3Pro_O_V1.08","size":1931404,"sha":"875206b6716e1c3f81b4d6306a3433c4efcea9834b78ca97dd48784e2da1606d","tail":0,"sites":[[61450,"movw"]],"preserve433":false},{"name":"X3Pro_S_V1.11","size":1931868,"sha":"4b3465cab7975749dd3d109aa1b6f60ee065402869aa88d7b007325def90e103","tail":0,"sites":[[61638,"movw"]],"preserve433":false},{"name":"XPro_P_V1.2","size":49028,"sha":"771f2fa6ee2ee073caf34f4b192deee2992bb6f3420800f82ee41ebd62dd0922","tail":0,"sites":[[36496,"pool"]],"preserve433":false},{"name":"XProII_C_V1.52","size":86264,"sha":"b21988ee0325a14b515acbba7171a08ee1fe507a6835800d2ae19a86f48b2f5d","tail":0,"sites":[[59996,"pool"]],"preserve433":false},{"name":"XProII_F_V1.48","size":81388,"sha":"e06c0bef8478c2831b81a3984015178994a433fba91db3571cd2dc7e38eb9258","tail":0,"sites":[[59524,"pool"]],"preserve433":false},{"name":"XProII_L_V1.51","size":79200,"sha":"58c3b4c43dc0070e9406f05a8973302d57d3f828839a49537684dc6958f6aa85","tail":0,"sites":[[58408,"pool"]],"preserve433":false},{"name":"XProII_N_V1.56","size":80560,"sha":"2b2e1174573f0cfa6fae8659aff7707ee833f87cdada0c47032660835908a6bc","tail":0,"sites":[[58404,"pool"]],"preserve433":false},{"name":"XProII_O_V1.48","size":75040,"sha":"ca420d386c0e52972f2da0e858f5fbefa12b7adb673a0601c27acfe124efde7a","tail":0,"sites":[[55288,"pool"]],"preserve433":false},{"name":"XProII_S_V1.39","size":79368,"sha":"f82e1943e18a7b5cc99484bd05ba2476da0db399659af4db668bd9c3426d4dc2","tail":0,"sites":[[59116,"pool"]],"preserve433":false},{"name":"XR_通用_V1.04","size":63126,"sha":"53e3ba0abbc9e6229dfb9221236831d0a11685a637744690a8af1239de750a58","tail":63088,"sites":[[22918,"movw"]],"preserve433":false},{"name":"XRS_通用_V1.04","size":54335,"sha":"e941eec0106db5a35865d3809c402310eb37de60dd8d42758be85efea8c53422","tail":54296,"sites":[[18570,"movw"]],"preserve433":false}];</script>
+<script>(() => {
+"use strict";
+const A=SyncAnalysis,F=SyncFirmware,$=id=>document.getElementById(id);
+const t=(zh,en)=>english?en:zh;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=id=>'<svg aria-hidden="true"><use href="#ico-'+id+'"/></svg>';
+const hx=x=>"0x"+x.toString(16).toUpperCase().padStart(4,"0");
+const idstr=x=>"ID "+String(x).padStart(2,"0")+(x===0?" · OFF":"");
+let english=false, dark=false, ids=["1"], mode="auto", selected=0, choice=0, ranked=[], files=[], analysis=null, busy=false;
+try{const saved=localStorage.getItem("syncpilot-theme");dark=saved?saved==="dark":!!window.matchMedia?.("(prefers-color-scheme: dark)").matches;}catch{}
+function applyTheme(){
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  const label=dark?t("切换到浅色模式","Switch to light mode"):t("切换到深色模式","Switch to dark mode");
+  $("theme").innerHTML=icon(dark?"sun":"moon");
+  $("theme").title=label;$("theme").setAttribute("aria-label",label);
+  $("theme").setAttribute("aria-pressed",dark);
+}
+const choices=new Map();
+const numbers=()=>ids.map(x=>/^\d{1,2}$/.test(x)?Number(x):NaN);
+const idOK=()=>{try{A.validateIDs(numbers());return true;}catch{return false;}};
+function translate(){
+  document.documentElement.lang=english?"en":"zh-CN";
+  document.title="SyncPilot · "+t("无线同步字配置","Wireless sync setup");
+  document.querySelectorAll("[data-l]").forEach(e=>e.textContent=e.dataset.l.split("|")[+english]);
+  $("lang").textContent=t("EN","中文");
+  $("number").textContent=PROFILES.length;
+  applyTheme();
+}
+function refreshIDs(){
+  $("ids").innerHTML=ids.map((x,i)=>'<div class="idRow"><label for="id'+i+'">#'+(i+1)+'</label>'+
+    '<input autocomplete="off" inputmode="numeric" maxlength="3" id="id'+i+'" data-id="'+i+'" value="'+esc(x)+'">'+
+    '<small>0–99</small>'+[[-1,"↑",t("上移","Move up"),!i],[1,"↓",t("下移","Move down"),i===ids.length-1],[0,icon("close"),t("删除","Remove"),ids.length===1]].map(([delta,label,name,disabled])=>
+    '<button data-idx="'+i+'" data-move="'+delta+'" aria-label="'+name+'" title="'+name+'" '+(disabled?"disabled":"")+'>'+label+'</button>').join("")+'</div>').join("");
+  $("add").disabled=ids.length>=100;
+}
+function clearReceipt(){$("receipt").innerHTML="";}
+function regenerate(){
+  clearReceipt();
+  ranked=[];
+  if(idOK() && mode==="auto"){
+    const ordered=numbers(), key=ordered.join(","), all=A.recommend(ordered);
+    const pool=A.shortlist(ordered,all);
+    const start=choices.get(key) ?? pool[crypto.getRandomValues(new Uint32Array(1))[0]%pool.length];
+    choices.set(key,start);
+    ranked=[...pool,...all.filter(k=>!pool.includes(k))];
+    choice=ranked.indexOf(start);
+    $("k").value=start;
+  } else if(mode==="restore")$("k").value=A.FACTORY;
+  else if(mode==="auto")$("k").value="";
+  render();
+}
+function showMode(next){
+  mode=next;
+  if(next==="manual" && +$("k").value===A.FACTORY)$("k").value="";
+  regenerate();
+  if(next==="manual"){$("k").focus();$("k").select();}
+}
+function bits(x,y,highlight){
+  return '<div class="bits" aria-hidden="true">'+x.toString(2).padStart(16,"0").split("").map((c,i)=>
+    '<span class="'+(highlight && ((x^y)>>(15-i)&1)?"diff":"")+'">'+c+'</span>').join("")+'</div>';
+}
+const bitGap=n=>n?t("相差 "+n+" 位",n+(n===1?" bit":" bits")+" apart"):t("完全相同","Identical");
+const idList=list=>list.map(i=>idstr(i).replaceAll(" ","&nbsp;")).join(t("、",", "));
+function nearest(n){
+  const count=n.match.length;
+  const label=count===1?t("最近","Closest"):t(count+" 个并列",count+" tied");
+  return label+" · "+idList(n.match.slice(0,5))+(count>5?" …":"");
+}
+function gapGuide(){
+  const levels=[
+    [t("完全相同","Identical"),"16",t("仅靠同步字无法区分，建议避开","Indistinguishable by sync word. Avoid.")],
+    [t("相差 1 位","1 bit"),"15",t("仍在容差内，可能串闪","Within tolerance. Cross-trigger possible.")],
+    [t("相差 2 位","2 bits"),"14",t("刚超出容差，达到建议下限","Just outside tolerance. Suggested minimum.")],
+    [t("相差 ≥ 3 位","3+ bits"),"≤ 13",t("区分余量更大，同等条件下优先选","More margin. Prefer when other factors tie.")]
+  ];
+  return '<details class="guide-fold"><summary>'+t("位差判定标准与模型说明","Gap reference & model notes")+'</summary>'+
+    '<table class="gaps"><thead><tr><th>'+t("位差","Gap")+'</th><th>'+t("相同位数","Bits alike")+'</th><th>'+t("如何选择","What it means")+'</th></tr></thead><tbody>'+
+    levels.map(([gap,same,note],i)=>'<tr><th scope="row" class="'+(i<2?"warn":"")+'">'+gap+'</th><td>'+same+' / 16</td><td>'+note+'</td></tr>').join("")+
+    '</tbody></table><p class="riskkey">'+t("按同步字对齐、无传输误码的接收模型估算，实际串闪情况需实测。","Assumes aligned words with no transmission errors. Verify with real devices.")+'</p></details>';
+}
+function showAnalysis(){
+  $("currentId").hidden=!analysis || mode==="restore";
+  $("currentId").textContent="";
+  if(!analysis){
+    if(mode==="restore"){
+      $("preview").innerHTML='<div class="placeholder">'+t("恢复原厂常数 50024，无需填写 ID。","Restoring factory K = 50024. No IDs required.")+'</div>';
+      $("risk").innerHTML='<p class="hint">'+t("只导出与原厂 SHA-256 完全一致的文件。","Only files matching the factory SHA-256 are exported.")+'</p>';
+      return;
+    }
+    $("preview").innerHTML='<div class="placeholder">'+t("请先填写有效的 ID 和常数","Enter a valid ID and constant")+'</div>';
+    $("risk").innerHTML='<p class="hint">'+t("等待有效输入","Waiting for valid input")+'</p>';
+    return;
+  }
+  const nums=numbers(), id=nums[selected], data=analysis.rows[id], original=A.stock[id];
+  const changes=original.toString(2).padStart(16,"0").split("").filter((v,i)=>+v!==((data.x>>(15-i))&1)).length;
+  const tabs=nums.map((x,i)=>'<button data-tab="'+i+'" class="'+(i===selected?"active":"")+'" aria-pressed="'+(i===selected)+'">'+idstr(x)+'</button>').join("");
+  $("preview").innerHTML='<div class="tabs">'+tabs+'</div>'+
+    '<div class="signal-row"><div class="signal"><div class="val"><small>'+t("原厂同步字","Factory word")+'</small><b>'+hx(original)+'</b></div>'+icon("arrow")+
+    '<div class="val"><small>'+t("目标同步字","Target word")+'</small><b class="new">'+hx(data.x)+'</b></div></div><span class="delta-pill">'+changes+' / 16 '+t("位变化","bits changed")+'</span></div>'+
+    '<div class="bits-wrap">'+bits(original,data.x,false)+bits(data.x,original,true)+'</div>'+
+    '<div class="legend">'+t("上排原厂 · 下排目标（反白为变化位）","Top: stock · Bottom: target (inverted = changed)")+'</div>';
+  const active=$("preview").querySelector(".tabs .active");
+  if(active)active.parentNode.scrollLeft=Math.max(0,active.offsetLeft-active.parentNode.offsetLeft-50);
+  if(mode==="restore"){
+    $("risk").innerHTML='<p class="hint">'+t("还原后与原厂完全一致，无需比较位差。导出时会核对原厂 SHA-256。","Restoring factory values. No distance check needed. Export verifies the original SHA-256.")+'</p>';
+    return;
+  }
+  $("currentId").textContent=idstr(id);
+  function metric(title,item){
+    return '<div class="metric"><div class="metric-top"><span>'+title+'</span><b class="'+(item.min<=1?"warn":"")+'">'+bitGap(item.min)+'</b></div><small>'+nearest(item)+'</small></div>';
+  }
+  const atRisk=nums.filter(i=>analysis.rows[i].min<=1);
+  const summary=atRisk.length?
+    t("常用 ID 中，"+idList(atRisk)+" 至少有一项相差 0–1 位。建议换常数或改用其他 ID。",
+      "Check "+idList(atRisk)+". At least one comparison is within 1 bit. Try another constant or ID."):
+    t("所选 "+nums.length+" 个常用 ID 的两项位差均 ≥ 2 位。",
+      "All preferred IDs ("+nums.length+") differ by at least 2 bits in both comparisons.");
+  $("risk").innerHTML='<div class="metrics-grid">'+
+    metric(t("对比原厂 100 ID","vs. 100 factory IDs"),data.external)+
+    metric(t("对比本方案 99 ID","vs. 99 preset IDs"),data.local)+
+    '</div><p class="preferred'+(atRisk.length?" warn":"")+'">'+summary+'</p>'+
+    (data.shape.caution?'<p class="warn-msg">'+t("当前同步字含过长连续位、重复字节或接近前导码，建议换一个常数。","Long run, repeated byte or preamble-like word. Try another constant.")+'</p>':'')+
+    gapGuide();
+}
+function render(){
+  $("modes").querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b.dataset.mode===mode); b.setAttribute("aria-pressed",b.dataset.mode===mode);});
+  $("k").readOnly=mode!=="manual";$("another").hidden=mode!=="auto";$("another").disabled=!ranked.length;
+  const value=$("k").value, k=Number(value);
+  const ok=/^\d{1,5}$/.test(value)&&k>0&&k<=65535;
+  analysis=idOK()&&ok?A.inspect(k):null;
+  $("hex").textContent=ok?hx(k):"—";
+  $("explain").textContent=mode==="auto"?
+    t("按常用 ID 从 3,394 个候选中推荐。整套设备请通过顶部「方案管理」保存共用。","Ranked from 3,394 candidates. Save via Presets above to reuse across your set."):
+    mode==="manual"?t("整数 8190–65535。低于 9801 时部分常数会造成重复，工具将逐项检查。","Integer 8190–65535. Some values below 9801 cause duplicates. Each entry is checked."):
+    t("导入本工具修改过的文件，还原为对应的原厂 BIN。","Use a previously modified file to reconstruct the factory BIN.");
+  let error="";
+  if(mode==="restore")error="";
+  else if(!idOK())error=t("请填写 0–99 的整数，ID 不能重复。","Use unique integer IDs from 0 to 99.");
+  else if(!ok)error=t("请输入有效的 16 位正整数。","Enter a valid positive 16-bit integer.");
+  else if(!analysis.valid)error=t("100 个 ID 中存在同步字重复，请更换常数。","Duplicate sync words detected. Choose a different constant.");
+  else if(k===A.FACTORY && mode!=="restore")error=t("50024 是原厂值，请更换常数或选择「还原原厂」。","50024 is the factory value. Choose Restore or a different constant.");
+  $("error").textContent=error;
+  $("all").disabled=!analysis;
+  showAnalysis();
+  const validFiles=files.length && files.every(f=>f.info);
+  const noChange=validFiles && files.every(f=>f.info.k===k);
+  $("generate").disabled=busy || !validFiles || !!error || noChange;
+  $("status").textContent=busy?t("正在核验文件，请稍候…","Checking files…"):!files.length?t("导入固件后即可导出","Load firmware to enable export"):
+    !validFiles?t("请移除无法识别的文件","Remove unsupported files first"):error?t("请先修正输入","Check your input"):noChange?t("所有文件已经是该常数","All files already use this constant"):
+    t("已识别 "+files.length+" 份固件 · 导出前再次核验","Verified "+files.length+" files · Rechecked before export");
+}
+function renderFiles(){
+  $("clear").hidden=!files.length;
+  $("drop").classList.toggle("small",!!files.length);
+  $("files").innerHTML=files.map((f,i)=>{
+    const info=f.info,p=info?.profile;
+    const name=p?p.name.replaceAll("_","  "):f.name;
+    const detail=p?t("当前 K = "+info.k+" · "+p.sites.length+" 处","K = "+info.k+" · "+p.sites.length+" site(s)")+
+      (p.tail?" · MD5 ✓":"")+(p.preserve433?t(" · 433 MHz 保留"," · 433 MHz kept"):""):f.error;
+    return '<div class="frow '+(p?"":"bad")+'">'+icon(p?"tick":"info")+'<div><strong>'+esc(name)+'</strong><small>'+esc(detail)+'</small>'+
+    (info?'<details><summary>'+t("文件信息","File info")+'</summary>'+esc(f.name)+'<br>SHA-256 · '+info.hash+'<br>'+p.sites.map(([a,kind])=>hx(a)+" · "+kind.toUpperCase()).join(" / ")+'</details>':"")+
+    '</div><button data-remove="'+i+'" aria-label="'+t("移除","Remove")+'" '+(busy?"disabled":"")+'>'+icon("close")+'</button></div>';
+  }).join("");
+}
+async function importFiles(list){
+  if(busy||!list.length)return;
+  if(files.length+list.length>PROFILES.length){dialog(t("文件过多","Too many files"),t("每次最多导入 79 份。","Choose at most 79 files."));return;}
+  busy=true;clearReceipt();render();renderFiles();
+  $("clear").disabled=$("drop").disabled=true;
+  try{
+    for(const f of list){
+      try{
+        if(!/\.bin$/i.test(f.name)||!PROFILES.some(p=>p.size===f.size))throw Error(t("不支持此文件。请核对型号和版本，选择原厂 .bin。","Unsupported file. Check device/version and load an original BIN."));
+        const bytes=new Uint8Array(await f.arrayBuffer());
+        const info=await F.identify(bytes,PROFILES);
+        if(files.some(x=>x.info?.profile.sha===info.profile.sha))throw Error(t("该机型及版本已在列表。","This profile is already loaded."));
+        files.push({name:f.name,info,bytes});
+      }catch(e){files.push({name:f.name,error:english&&/[一-鿿]/.test(e.message)?"Unrecognized file or failed integrity check. Use the supported original BIN.":e.message});}
+    }
+  }finally{
+    busy=false;$("clear").disabled=$("drop").disabled=false;renderFiles();render();
+  }
+}
+function dialog(title,html){
+  $("subject").textContent=title;$("body").innerHTML=html;
+  if(!$("modal").open)$("modal").showModal();
+  $("modal").scrollTop=0;
+}
+function table(headers,rows){return '<table><thead><tr>'+headers.map(v=>'<th>'+v+'</th>').join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table>';}
+function devices(){
+  dialog(t("支持的原厂固件","Supported firmware"),'<p>'+t("79 份样本按完整文件指纹识别。仅通过离线验证，未进行真机测试。固件不随网页分发。","79 exact file profiles, offline checks only. No physical tests. Firmware is not included.")+'</p><input type="search" id="filter" placeholder="'+t("搜索型号或版本，如 X3、V1.25","Find model or version, e.g. X3, V1.25")+'"><div id="matches"></div>');
+  function update(){
+    const query=$("filter").value.toLowerCase().replace(/[-_ ]/g,"");
+    const matches=PROFILES.filter(p=>p.name.toLowerCase().replace(/[-_ ]/g,"").includes(query));
+    $("matches").innerHTML=matches.length?table([t("机型及基线","Model and baseline"),t("计算位置","Sites"),t("封装","Format")],matches.map(p=>
+      '<tr><td>'+esc(p.name.replaceAll("_"," "))+(p.preserve433?'<small> · 433 MHz '+t("保留","kept")+'</small>':"")+'</td><td class="mono">'+p.sites.length+'</td><td class="mono">'+(p.tail?"BIN + MD5":"BIN")+'</td></tr>')):t("无匹配的版本","No matching profile");
+  }
+  $("filter").oninput=update;update();
+}
+function guide(){
+  const list=[
+    [t("1. 核对机型","1. Check the model"),t("只用支持列表中与你的设备及硬件修订相符的原厂 BIN。G3 能识别设备、恢复入口可用且留有原厂文件后再考虑刷写。FlashPilot 等第三方固件不在当前列表。","Use the exact listed factory BIN and hardware revision. Keep your original, verify G3 detection and recovery first. Third-party firmware including FlashPilot is not supported.")],
+    [t("2. 配置整套设备","2. Configure the set"),t("导入引闪器与接收端文件，按重要程度添加常用无线 ID。可以用「换一个」挑选不同方案。把同一常数用于整套设备，再在机身上设为相同频道和 ID。网页里的 ID 只影响评估和推荐，不会改机内预设。","Load the trigger and receiver files. Prioritize IDs, then use Another to compare options. Use the same constant, channel and ID on both ends. Preferred IDs affect ranking only, not the saved device settings.")],
+    [t("3. 看懂冲突检查","3. Read the comparison"),t("同步字取常数除以（ID + 1）的整数部分，原厂常数为 50024。按 30/32 位匹配模型，16 位同步字重复两次，字间距离为 0 或 1 时仍有可能通过。距离指二进制位不同的数量。实际接收还受前导码、噪声和数据包校验影响。","The sync word is floor(K / (ID + 1)), with factory K = 50024. With two copies of the 16-bit word and a 30/32 threshold, distances of 0 or 1 may pass. Distance counts differing bits. Noise, preamble and packet checks affect actual reception.")],
+    [t("4. 检查再下载","4. Review and export"),t("推荐会尽量让常用 ID 与原厂及本套其他 ID 相差至少 2 位。无法保证完全隔离，也不会阻止相同配置的其他设备。导出只修改已核对的 2.4 GHz 计算位置和必要文件摘要。433 MHz 与初始化时的固定同步字保留。依赖 ID 0 的配对或特殊功能也可能受影响。","The ranking aims for at least 2 bits of separation for preferred IDs, with no guarantee of isolation. Only verified 2.4 GHz calculations and necessary file digests change. 433 MHz and fixed radio startup values are preserved. Pairing or special modes using ID 0 may be affected.")],
+    [t("5. 小范围验证和还原","5. Test and restore"),t("先用一对自己的设备、低功率和单次 TEST 验证，确认重启、切换 ID、接收和恢复正常后再考虑其他设备。多文件下载为 ZIP，解压后按设备说明选择对应 BIN。需要恢复时优先使用留存的原厂文件。本工具也能将已识别的修改版还原并核对原厂 SHA-256。","Use one authorized pair with low-power TEST. Check restart, switching IDs, reception and recovery before other devices. Extract ZIPs before loading the correct BIN per device instructions. Prefer your saved original for recovery. Restore also verifies the original SHA-256.")]];
+  dialog(t("使用说明","Guide"),list.map(([h,p])=>'<h3>'+h+'</h3><p>'+p+'</p>').join(""));
+}
+function allIDs(){
+  const report=analysis;
+  if(!report)return;
+  dialog(t("全部 100 个无线 ID","All 100 wireless IDs"),'<p>K = <code class="mono">'+report.k+'</code> · '+t("每行用左侧 ID 的目标同步字，分别对比原厂 100 个 ID 和本方案另外 99 个 ID。右侧两列列出最小位差及所有并列最近的 ID。","Each row compares the target word with 100 factory IDs and the other 99 IDs in this preset. Both columns show the smallest bit difference and all ties.")+'</p>'+
+    '<p class="sm">'+t("对比原厂，"+report.exact+" 个 ID 的最小位差为 0，"+report.close+" 个 ID 的最小位差为 1。每个 ID 只计一次。",
+      "Against factory words, "+report.exact+" IDs match exactly and "+report.close+" are 1 bit away at closest. Each ID counts once.")+'<br>'+
+    t("本方案内，"+report.repeats+" 对 ID 完全相同，"+report.internal+" 对 ID 相差 1 位。两个 ID 各占一行，统计只算一对。",
+      "Within this preset, "+report.repeats+" pairs match exactly and "+report.internal+" pairs differ by 1 bit. Each pair counts once across both rows.")+'</p>'+
+    '<p class="sm">'+t("浅灰底为常用 ID。红色表示相差 0–1 位，按模型可能串闪。","Shaded rows mark preferred IDs. Red marks a possible cross-trigger in the model (0–1 bit).")+'</p>'+
+    '<label class="confirm" style="margin-bottom:12px"><input type="checkbox" id="riskOnly"><span>'+t("只看至少一项相差 0–1 位的 ID","Only IDs within 1 bit in either comparison")+'</span></label><div id="rows"></div>');
+  function cell(n){return '<td class="'+(n.min<=1?"warn":"")+'">'+n.min+t(" 位 ",n.min===1?" bit ":" bits ")+'<small>· ID '+n.match.map(i=>String(i).padStart(2,"0")).join(", ")+'</small></td>';}
+  function show(){
+    const nums=numbers();
+    $("rows").innerHTML=table(["ID",t("同步字","Word"),t("原厂最近","Factory"),t("本方案最近","Same preset")],report.rows.filter(r=>!$("riskOnly").checked||r.min<=1).map(r=>
+      '<tr class="'+(nums.includes(r.id)?"flash":"")+'"><td class="mono">'+String(r.id).padStart(2,"0")+'</td><td class="mono">'+hx(r.x)+'</td>'+cell(r.external)+cell(r.local)+'</tr>'));
+  }
+  $("riskOnly").onchange=show;show();
+}
+function save(data,name){
+  const link=document.createElement("a"),url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:"application/octet-stream"}));
+  link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);
+}
+function savePreset(){
+  save(JSON.stringify({syncpilot:1,k:analysis.k,ids:numbers()},null,2),"SyncPilot_"+analysis.k+".json");
+}
+function presets(){
+  dialog(t("方案管理","Presets"),'<p>'+t("只保存常数和常用 ID 的优先顺序。下次给同一套设备加灯，请先导入原方案。导入方案后会切到手动模式，文件留在本机。","Save only K and ordered IDs. Reuse the preset when adding lights. Import switches to Manual. Firmware stays local.")+'</p><button class="link" id="savePreset" '+(!analysis?.valid||analysis.k===A.FACTORY?"disabled":"")+'>'+t("导出方案","Export JSON")+'</button><button class="link" id="openPreset">'+t("导入方案","Import JSON")+'</button>');
+  $("savePreset").onclick=savePreset;
+  $("openPreset").onclick=()=>$("loadConfig").click();
+}
+$("loadConfig").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";
+  if(!f)return;
+  try{
+    if(f.size>4096)throw Error();
+    const cfg=JSON.parse(await f.text());
+    A.validateIDs(cfg.ids);
+    if(cfg.syncpilot!==1||!A.valid(cfg.k)||cfg.k===A.FACTORY)throw Error();
+    selected=0;ids=cfg.ids.map(String);refreshIDs();$("k").value=cfg.k;showMode("manual");$("modal").close();
+  }catch{dialog(t("无法导入","Import failed"),t("请选择有效的 SyncPilot 方案文件。","Choose a valid SyncPilot JSON preset."));}
+};
+function review(){
+  if($("generate").disabled)return;
+  const list=files.slice(), restore=mode==="restore", k=restore?A.FACTORY:analysis.k;
+  const risky=restore?[]:numbers().filter(i=>analysis.rows[i].min<=1);
+  const shapes=restore?[]:numbers().filter(i=>analysis.rows[i].shape.caution);
+  const note=restore?t("将还原原厂内容。请优先使用自行保存的原厂固件。","This restores original bytes. Prefer your own backup."):
+    t("引闪器与接收灯需使用同一常数、频道和 ID。未进行真机测试，不能保证消除误触发。","Match K, channel and ID on every device. No physical validation or guarantee of isolation.");
+  dialog(t("导出前核对","Before export"),'<p class="note">'+note+'</p>'+
+    (!restore&&risky.length?'<p class="warn">'+t("以下常用 ID 仍存在 0–1 位匹配风险 ","Close matches (0–1 bit): ")+risky.map(idstr).join(", ")+'</p>':"")+
+    (!restore&&analysis.exact?'<p class="warn">'+t("注意，全部 ID 中有 "+analysis.exact+" 个与原厂完全相同。建议改用智能推荐。",analysis.exact+" ID(s) exactly match factory words. Consider Recommend.")+'</p>':"")+
+    (shapes.length?'<p class="warn">'+t("以下同步字有过长连续位、重复字节或接近前导码，建议换常数。","Long runs, repeated bytes or preamble-like words. Consider another K. ")+shapes.map(idstr).join(", ")+'</p>':"")+
+    table([t("识别到的固件","Verified profile"),t("当前","From"),t("目标","To")],list.map(f=>'<tr><td>'+esc(f.info.profile.name)+'</td><td class="mono">'+f.info.k+'</td><td class="mono">'+k+'</td></tr>'))+
+    '<p style="margin-top:14px">'+t("请按机身和硬件版本核对上表。先保留原厂恢复文件，从一对设备低功率试闪开始。","Check the device and hardware revision against this list. Keep original files and start with one pair at low power.")+'</p>'+
+    '<label class="confirm"><input type="checkbox" id="confirm"><span>'+t("我已核对型号与原厂版本，并了解刷写风险。","I checked model and version and understand the risks.")+'</span></label>'+
+    '<button class="primary" disabled id="download">'+icon("download")+t("生成并下载 ","Generate and download ")+(list.length===1?"BIN":"ZIP")+'</button><p class="error" id="exportError"></p>');
+  $("confirm").onchange=()=>$("download").disabled=!$("confirm").checked;
+  $("download").onclick=async()=>{
+    if(busy||!$("confirm").checked)return;
+    busy=true;$("confirm").disabled=$("download").disabled=$("close").disabled=true;
+    $("download").textContent=t("正在回读校验…","Verifying…");
+    try{
+      const results=[];
+      for(const f of list)results.push(await F.convert(f.bytes,PROFILES,k));
+      if(list.length===1)save(results[0].out,results[0].name);
+      else save(F.zip(results),"SyncPilot_"+k+".zip");
+      $("receipt").innerHTML='<details open><summary>'+t("已校验输出 · SHA-256","Verified output · SHA-256")+'</summary>'+results.map(r=>'<p>'+esc(r.name)+' · '+r.changes+' B<code>'+r.hash+'</code></p>').join("")+'</details>';
+      if(!restore){
+        const keep=document.createElement("button");
+        keep.className="link";keep.id="keep";
+        keep.textContent=t("保存本次方案","Save this preset")+" · K = "+k;
+        keep.onclick=savePreset;
+        $("receipt").prepend(keep);
+      }
+      $("modal").close();
+    }catch(e){$("exportError").textContent=t("校验失败，已停止输出。","Verification failed. No export.")+" "+e.message;$("download").textContent=t("导出已停止","Export stopped");}
+    finally{busy=false;$("close").disabled=false;render();}
+  };
+}
+$("devices").onclick=devices;$("guide").onclick=guide;$("all").onclick=allIDs;$("config").onclick=presets;
+$("license").onclick=()=>{
+  dialog("SyncPilot · GPL-3.0-only",'<p>Copyright © 2026 Ha.</p><p>'+
+    t("本工具按 GNU GPL 第 3 版（仅此版本）发布，不提供担保。原厂固件不在本许可范围内。",
+      "This tool is distributed under GNU GPL version 3 only, without warranty. The license excludes manufacturer firmware.")+
+    '</p><p>'+t("源码","Source")+' · <code>github.com/FlashPilot-Labs/SyncPilot</code></p>');
+  $("body").append($("licenseText").content.cloneNode(true));
+};
+$("close").onclick=()=>$("modal").close();
+$("modal").oncancel=e=>{if($("close").disabled)e.preventDefault();};
+$("theme").onclick=()=>{dark=!dark;try{localStorage.setItem("syncpilot-theme",dark?"dark":"light");}catch{}applyTheme();};
+$("lang").onclick=()=>{english=!english;translate();refreshIDs();renderFiles();render();};
+$("generate").onclick=review;
+$("add").onclick=()=>{if(ids.length<100){ids.push("");refreshIDs();selected=ids.length-1;regenerate();$("id"+selected).focus();}};
+$("ids").oninput=e=>{if(e.target.matches("input")){selected=+e.target.dataset.id;ids[selected]=e.target.value;regenerate();}};
+$("ids").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=+b.dataset.idx,d=+b.dataset.move;
+  if(!d)ids.splice(i,1);else [ids[i],ids[i+d]]=[ids[i+d],ids[i]];
+  selected=Math.min(i+d,ids.length-1);refreshIDs();regenerate();
+};
+$("modes").onclick=e=>{const b=e.target.closest("button");if(b && mode!==b.dataset.mode)showMode(b.dataset.mode);};
+$("preview").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){selected=+b.dataset.tab;showAnalysis();}};
+$("another").onclick=()=>{
+  if(!ranked.length)return;
+  const nums=numbers(), current=analysis;
+  for(let n=1;n<=ranked.length;n++){
+    choice=(choice+1)%ranked.length;
+    const k=ranked[choice];
+    if(A.word(k,nums[0])!==current.rows[nums[0]].x){
+      choices.set(nums.join(","),k);
+      $("k").value=k;clearReceipt();render();return;
+    }
+  }
+};
+$("k").oninput=()=>{clearReceipt();render();};
+$("drop").onclick=()=>$("choose").click();
+$("choose").onchange=e=>{const list=Array.from(e.target.files);e.target.value="";importFiles(list);};
+for(const type of ["drop","dragover"])window.addEventListener(type,e=>e.preventDefault());
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over");};
+$("drop").ondragleave=()=>$("drop").classList.remove("over");
+$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");importFiles(Array.from(e.dataTransfer.files));};
+$("files").onclick=e=>{const b=e.target.closest("[data-remove]");if(b&&!busy){files.splice(+b.dataset.remove,1);clearReceipt();renderFiles();render();}};
+$("clear").onclick=()=>{files=[];clearReceipt();renderFiles();render();};
+translate();refreshIDs();regenerate();
+})();
+</script>
+</body></html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- SyncPilot | Copyright (C) 2026 Ha. | SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SyncPilot · 无线同步字配置</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+<symbol id="ico-wave" viewBox="0 0 32 32"><path d="M2 17h5l4-12 6 22 5-18 3 8h5" stroke-width="3.2"/></symbol>
+<symbol id="ico-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 5V2m6 3V2M9 22v-3m6 3v-3M5 9H2m3 6H2m20 0h-3m3-6h-3M9 9h6v6H9z"/></symbol>
+<symbol id="ico-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-3v.1"/></symbol>
+<symbol id="ico-up" viewBox="0 0 24 24"><path d="M5 17a4.7 4.7 0 0 1 1-9.2A6.6 6.6 0 0 1 18.8 9 4.2 4.2 0 0 1 19 17M12 21V10m-4 4 4-4 4 4"/></symbol>
+<symbol id="ico-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="ico-rotate" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+<symbol id="ico-tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol id="ico-gear" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+<symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 2 3 6c0 9 3 13 9 16 6-3 9-7 9-16z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="ico-star" viewBox="0 0 24 24"><path d="M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-1v6m-3-3h6"/></symbol>
+<symbol id="ico-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+<symbol id="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></symbol>
+</svg>
+<header>
+  <nav class="wrap">
+    <div class="brand"><i><svg><use href="#ico-wave"/></svg></i>SyncPilot</div>
+    <span class="navline"></span>
+    <span class="subbrand">G3 <span data-l="BIN 工具|BIN utility"></span></span>
+    <div class="local"><svg><use href="#ico-shield"/></svg><span data-l="纯本地 · 不上传|Offline · Local"></span></div>
+    <div class="navlinks">
+      <button id="config"><svg><use href="#ico-gear"/></svg><span data-l="方案管理|Presets"></span></button>
+      <button id="devices"><svg><use href="#ico-chip"/></svg><span data-l="支持列表|Supported"></span> <b id="number"></b></button>
+      <button id="guide"><svg><use href="#ico-info"/></svg><span data-l="使用说明|Guide"></span></button>
+      <button id="theme" aria-label="切换主题 / Toggle theme"></button>
+      <button id="lang">EN</button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1 data-l="无线同步字配置|Wireless sync setup"></h1>
+    <p data-l="为引闪器和接收灯写入同一常数，降低同频道串闪风险。|Match one constant across triggers and lights to reduce cross-triggers."></p>
+  </div>
+
+  <div class="bento">
+    <!-- Row 1: Controls (Left) + Unified Monitor & Conflict Telemetry (Right) -->
+    <div class="workbench">
+      <div class="card controls">
+        <section>
+          <div class="row cap">
+            <h2><span class="step-tag">K</span><span data-l="同步常数|Sync constant"></span></h2>
+          </div>
+          <div class="seg" id="modes">
+            <button data-mode="auto"><svg><use href="#ico-star"/></svg><span data-l="智能推荐|Recommend"></span></button>
+            <button data-mode="manual" data-l="手动输入|Manual"></button>
+            <button data-mode="restore" data-l="还原原厂|Restore"></button>
+          </div>
+          <div class="setting">
+            <label class="num"><input id="k" aria-label="K" inputmode="numeric" maxlength="6" autocomplete="off"><span id="hex"></span></label>
+            <button id="another"><svg><use href="#ico-rotate"/></svg><span data-l="换一个|Another"></span></button>
+          </div>
+          <p id="explain" class="hint"></p>
+          <p id="error" class="error" role="alert"></p>
+        </section>
+        <section>
+          <div class="row cap">
+            <h2><span class="step-tag">ID</span><span data-l="常用无线 ID|Preferred wireless IDs"></span></h2>
+            <button class="link" id="add" data-l="＋ 添加 ID|＋ Add ID"></button>
+          </div>
+          <div id="ids"></div>
+          <p class="hint" data-l="靠前的优先级更高，0 对应 ID OFF。|Higher rows take priority. 0 represents ID OFF."></p>
+        </section>
+      </div>
+
+      <div class="telemetry">
+        <div class="monitor">
+          <div class="monitor-head">
+            <h2 data-l="同步字分析|Sync analysis"></h2>
+            <span class="live"><span></span>2.4 GHz</span>
+          </div>
+          <div id="preview"></div>
+        </div>
+        <section class="risk">
+          <div class="row cap">
+            <h2><span data-l="冲突检查|Conflict check"></span><em id="currentId" hidden></em></h2>
+            <button class="link" id="all"><span data-l="全部 100 个 ID|All 100 IDs"></span><svg aria-hidden="true"><use href="#ico-arrow"/></svg></button>
+          </div>
+          <div id="risk"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Row 2: Full-Width Firmware I/O Dock -->
+    <div class="card dock">
+      <div class="dock-io">
+        <div class="row cap">
+          <h2><span class="step-tag">BIN</span><span data-l="固件导入与队列|Firmware queue"></span></h2>
+          <button class="quiet" id="clear" hidden data-l="全部移除|Remove all"></button>
+        </div>
+        <button id="drop">
+          <i><svg><use href="#ico-up"/></svg></i>
+          <span>
+            <strong data-l="拖入原厂 .bin 固件，或点击选择文件|Drop factory .bin firmware or click to browse"></strong>
+            <small data-l="支持批量导入引闪器与灯具，离线逐字节校验指纹|Batch load triggers and receivers — verified locally via SHA-256"></small>
+          </span>
+        </button>
+        <input id="choose" type="file" accept=".bin" multiple hidden>
+        <div id="files" aria-live="polite"></div>
+      </div>
+      <div class="dock-action">
+        <button id="generate" class="primary" disabled><svg><use href="#ico-download"/></svg><span data-l="检查并导出固件|Review and export"></span></button>
+        <p id="status" aria-live="polite"></p>
+      </div>
+      <div id="receipt"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span data-l="仅限本人有权配置的设备。离线验证不代表真机通过。|For authorized devices only. Offline checks do not verify hardware."></span>
+    <span>SyncPilot / 0.1 · <button id="license">GPL-3.0-only</button></span>
+  </footer>
+</main>
+<input id="loadConfig" type="file" accept=".json" hidden>
+<dialog id="modal">
+  <div class="row modalbar">
+    <h2 id="subject"></h2>
+    <button id="close" aria-label="关闭 / Close"><svg><use href="#ico-close"/></svg></button>
+  </div>
+  <div id="body"></div>
+</dialog>
+<template id="licenseText"><pre>/* LICENSE */</pre></template>
+<noscript>请启用 JavaScript，并使用内置的 SyncPilot.html。</noscript>
+<script>/* CORE */</script>
+<script>/* PROFILES */</script>
+<script>/* APP */</script>
+</body></html>
