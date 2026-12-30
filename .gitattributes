@@ -1,2 +1,2 @@
 * text=auto eol=lf
-firmware/*.bin binary
+vendor/*.bin binary

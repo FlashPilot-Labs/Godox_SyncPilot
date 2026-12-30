@@ -1,15 +1,15 @@
-[![SyncPilot · Godox G3 无线同步字配置工具](docs/images/syncpilot.svg)](https://flashpilot-labs.github.io/SyncPilot/)
+[![SyncPilot · Godox G3 无线同步字配置工具](docs/images/syncpilot.svg)](https://flashpilot-labs.github.io/Godox_SyncPilot/)
 
 <p align="center">
   <img src="docs/images/badges.svg" alt="SyncPilot 0.1 · 79 份固件 · 中文与英文 · GPL-3.0-only">
 </p>
 
 <p align="center">
-  <a href="https://flashpilot-labs.github.io/SyncPilot/"><b>🌐 打开 SyncPilot</b></a> ·
+  <a href="https://flashpilot-labs.github.io/Godox_SyncPilot/"><b>🌐 打开 SyncPilot</b></a> ·
   <a href="SyncPilot.html">离线版</a> ·
   <a href="docs/使用指南.md">使用指南</a> ·
-  <a href="firmware/README.md">支持列表</a> ·
-  <a href="https://github.com/FlashPilot-Labs/SyncPilot/issues">问题反馈</a>
+  <a href="vendor/">原厂固件</a> ·
+  <a href="https://github.com/FlashPilot-Labs/Godox_SyncPilot/issues">问题反馈</a>
 </p>
 
 ## ⚡ 关于 SyncPilot
@@ -31,11 +31,11 @@
 | V&nbsp;/&nbsp;TT | V1、V1Pro、V1mid、V100、V480、V860III、TT350 | 28 |
 | AD&nbsp;/&nbsp;P | AD100Pro、AD200Pro、AD200ProII、AD300Pro、AD300ProII、AD400Pro、AD400ProII、AD600ProII、AD600BMII、AD1200Pro、P2400 | 12 |
 
-**可识别 79 份原厂固件。** 同一型号的相机系统、硬件修订或版本不同，文件也可能不同。请在网页顶部「支持列表」中搜索，或查看[完整型号与版本对照表](firmware/README.md)。当前不接受 FlashPilot 等第三方改版。
+**[原厂固件库](vendor/) 收录 79 份 BIN。** 点击[型号与版本对照表](vendor/README.md)中的文件链接，核对版本后选择 **Download raw file**。 同一型号的相机系统、硬件修订或版本不同，文件也可能不同。可在网页顶部「支持列表」中搜索。当前不接受 FlashPilot 等第三方改版。
 
 ## 🛠️ 开始使用
 
-1. **打开工具**　点击 [在线使用](https://flashpilot-labs.github.io/SyncPilot/)，或在 [SyncPilot.html](SyncPilot.html) 文件页点击右上角的 **Download raw file**，保存后用 Chrome 或 Edge 打开。
+1. **打开工具**　点击 [在线使用](https://flashpilot-labs.github.io/Godox_SyncPilot/)，或在 [SyncPilot.html](SyncPilot.html) 文件页点击右上角的 **Download raw file**，保存后用 Chrome 或 Edge 打开。
 2. **选择常用 ID**　保留「智能推荐」，按使用频率添加 ID。最重要的放第一行。只想体验时，填入 `01` 和 `25` 即可。
 3. **比较并保存**　依次点击 ID 标签，尽量让「冲突检查」两项都相差 **至少 2 位**。在「方案管理」中导出 JSON，供以后加灯使用。
 4. **导出固件**　将引闪器和接收灯各自的原厂 BIN 一起拖入网页，点击「检查并导出固件」。单份下载为 BIN，多份打包为 ZIP。解压后按机型逐一核对。
@@ -74,7 +74,7 @@
 
 ## 💬 问题反馈
 
-请先查看[常见问题](docs/使用指南.md#faq)。如果仍未解决，可在 [Issues](https://github.com/FlashPilot-Labs/SyncPilot/issues/new) 提供设备型号、硬件修订、原厂版本、浏览器、操作步骤、预期结果和实际提示。
+请先查看[常见问题](docs/使用指南.md#faq)。如果仍未解决，可在 [Issues](https://github.com/FlashPilot-Labs/Godox_SyncPilot/issues/new) 提供设备型号、硬件修订、原厂版本、浏览器、操作步骤、预期结果和实际提示。
 
 **公开反馈前请遮挡同步常数、常用 ID、文件名中的 `_sync数字` 和个人路径。** 请勿上传个人方案或固件。复现界面问题时可使用指南里的示例数值。
 
@@ -94,4 +94,4 @@ python tests/range.py
 
 **Ha.** · [FlashPilot Labs](https://github.com/FlashPilot-Labs) · [GNU GPL 第 3 版，仅限此版本（GPL-3.0-only）](LICENSE)
 
-SyncPilot 是独立开发的第三方工具。许可覆盖本项目的原创代码和文档。Godox 原厂固件及商标归各自权利人所有，导入或导出固件不会改变其许可。
+SyncPilot 是独立开发的第三方工具。许可覆盖本项目的原创代码和文档。[vendor/](vendor/) 中的 Godox 原厂 BIN 由原权利人保留权利，不适用本项目的 GPL 许可。商标归各自权利人所有。

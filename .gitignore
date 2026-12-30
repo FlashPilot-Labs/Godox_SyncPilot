@@ -1,4 +1,4 @@
-# Keep new BINs local. Only the verified originals in firmware/ are tracked.
+# Keep new BINs local. Only the verified originals in vendor/ are tracked.
 *.[bB][iI][nN]
 *.[zZ][iI][pP]
 SyncPilot_*.[jJ][sS][oO][nN]
