@@ -31,13 +31,13 @@
 | V&nbsp;/&nbsp;TT | V1、V1Pro、V1mid、V100、V480、V860III、TT350 | 28 |
 | AD&nbsp;/&nbsp;P | AD100Pro、AD200Pro、AD200ProII、AD300Pro、AD300ProII、AD400Pro、AD400ProII、AD600ProII、AD600BMII、AD1200Pro、P2400 | 12 |
 
-**[原厂固件库](vendor/) 收录 79 份 BIN。** 点击[型号与版本对照表](vendor/README.md)中的文件链接，核对版本后选择 **Download raw file**。 同一型号的相机系统、硬件修订或版本不同，文件也可能不同。可在网页顶部「支持列表」中搜索。当前不接受 FlashPilot 等第三方改版。
+**[原厂固件库](vendor/) 收录 79 份 BIN。** 点击[型号与版本对照表](vendor/README.md)中的文件链接，核对版本后选择 **Download raw file**。同一型号的相机系统、硬件修订或版本不同，文件也可能不同。可在网页顶部「支持固件」中同时搜索型号和版本，例如 `AD300ProII V1.05`。当前不接受 FlashPilot 等第三方改版。
 
 ## 🛠️ 开始使用
 
 1. **打开工具**　点击 [在线使用](https://flashpilot-labs.github.io/Godox_SyncPilot/)。如果网页打不开，可[下载离线包](https://github.com/FlashPilot-Labs/Godox_SyncPilot/archive/refs/heads/main.zip)，解压后双击其中的 `SyncPilot.html`。只想下载单个网页时，在 [SyncPilot.html](SyncPilot.html) 文件页点击 **Download raw file**。
 2. **选择常用 ID**　保留「智能推荐」，按使用频率添加 ID。最重要的放第一行。只想体验时，填入 `01` 和 `25` 即可。
-3. **比较并保存**　依次点击 ID 标签，尽量让「冲突检查」两项都相差 **至少 2 位**。在「方案管理」中导出 JSON，供以后加灯使用。
+3. **比较并保存**　先看「常用 ID 最小位差」，尽量让它达到 **2 位**。点击「对比方案」可以同时查看当前方案和两个备选。选用后常数固定，点击「保存当前方案」导出 JSON，供以后加灯使用。
 4. **导出固件**　将引闪器和接收灯各自的原厂 BIN 一起拖入网页，点击「检查并导出固件」。单份下载为 BIN，多份打包为 ZIP。解压后按机型逐一核对。
 
 <details>
@@ -50,7 +50,7 @@
 <details>
 <summary><b>「8 / 16 位变化」和「相差 4 位」该看哪个？</b></summary>
 
-选方案时看下方的**冲突检查**。上方只比较同一个 ID 修改前后的变化。下方会找出最接近的原厂 ID 和本套其他 ID，即使编号不同也会比较。多个 ID 并列时，每个 ID 的位差单独计算。
+选方案时看**常用 ID 最小位差**。「冲突检查」会找出最接近的原厂 ID 和本套其他 ID，即使编号不同也会比较。「同一 ID 的同步字变化」只比较同一个 ID 修改前后的变化。多个 ID 并列时，每个 ID 的位差单独计算。
 
 [查看带数字的示例和位差判断表](docs/使用指南.md#comparison)
 

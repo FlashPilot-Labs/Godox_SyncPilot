@@ -48,6 +48,8 @@ def layout(page):
         page.set_viewport_size(dict(width=width, height=820))
         for _ in range(2):
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), width
+            assert page.locator("#summary").evaluate("(e)=>e.scrollWidth<=e.clientWidth"), width
+            assert page.locator("#summary").evaluate("(e)=>e.getBoundingClientRect().bottom+scrollY<820"), width
             assert page.locator(".monitor").evaluate("(e)=>e.scrollWidth<=e.clientWidth"), width
             assert page.locator(".risk").evaluate("(e)=>e.scrollWidth<=e.clientWidth"), width
             assert page.locator(".navlinks button").evaluate_all(
@@ -97,15 +99,32 @@ def check_conflict_labels(page):
     el("#id1").fill("16")
     expect(el("#currentId")).to_have_text("ID 16")
     expect(el(".metric b").last).to_have_text("相差 1 位")
-    expect(el(".preferred.warn")).to_contain_text("ID 16")
+    expect(el("#summary .reading b")).to_have_text("1")
+    expect(el("#summary")).to_contain_text("ID 16")
+    expect(el("#summary")).to_contain_text("本方案 ID 40")
+    expect(el("#tabs .attention")).to_contain_text("ID 16")
     page.click('[data-tab="0"]')
     expect(el("#currentId")).to_have_text("ID 01")
     expect(el(".metric b")).to_have_text(["相差 4 位", "相差 5 位"])
     expect(el(".delta-pill")).to_have_text("8 / 16 位变化")
+    expect(el("#preview")).to_be_hidden()
+    page.click("#details summary")
+    expect(el("#preview")).to_be_visible()
     expect(el(".bits-wrap .diff")).to_have_count(8)
     expect(el(".metric small").first).to_contain_text("ID 46")
     expect(el(".metric small").last).to_contain_text("5 个并列 · ID 07、ID 18、ID 40、ID 52、ID 55")
-    expect(el(".preferred.warn")).to_contain_text("ID 16")
+    expect(el("#summary")).to_contain_text("ID 16")
+    expect(el("#summary .reading b")).to_have_text("1")
+    expect(el("#risk .warn-msg")).to_contain_text("ID 16")
+    page.click("#compare")
+    expect(el(".comparison tr:first-child td").first).to_have_text("59476")
+    expect(el(".comparison tr:nth-child(2) td").first).to_have_text("1 / 2")
+    expect(el(".comparison tr:nth-child(3) td").first).to_have_text("1 位")
+    expect(el(".comparison tr:last-child td span").first).to_have_text("1 位")
+    expect(el(".comparison tr:last-child td small").first).to_have_text("3 / 1")
+    pairs = el(".comparison tr:last-child td small").all_text_contents()
+    assert len(set(pairs)) == 3, pairs
+    page.click("#close")
     expect(el("#risk")).not_to_contain_text("全表统计")
     page.click("#all")
     expect(el("#body")).to_contain_text("35 个 ID 的最小位差为 1")
@@ -130,6 +149,52 @@ def check_conflict_labels(page):
     print("PASS selected ID, ties, bit difference guide, preferred warnings and separate ID table")
 
 
+def check_compare(page, old, alt):
+    el = page.locator
+    page.click("#compare")
+    expect(el(".comparison thead th")).to_have_text(["方案", "当前", "上一个", "备选 A"])
+    values = el(".comparison tbody tr:first-child td").all_text_contents()
+    assert len(set(values)) == 3 and values[:2] == [str(alt), str(old)]
+    page.set_viewport_size(dict(width=320, height=740))
+    assert el("#modal").evaluate("e=>e.scrollWidth<=e.clientWidth")
+    page.click('[data-pick="1"]')
+    expect(el("#modal")).to_be_hidden()
+    expect(el('[data-mode="manual"]')).to_have_attribute("aria-pressed", "true")
+    expect(el("#k")).to_have_value(str(old))
+    page.click("#add")
+    expect(el("#idError")).to_be_hidden()
+    expect(el("#compare")).to_be_disabled()
+    expect(el("#saveCurrent")).to_be_disabled()
+    el("#id1").fill("25")
+    expect(el("#k")).to_have_value(str(old))
+    _, preset = download(page, "#saveCurrent")
+    assert json.loads(preset) == dict(syncpilot=1, k=old, ids=[1, 25])
+    el("#k").fill("59476")
+    page.click('[data-mode="restore"]')
+    for selector in ("#overview", "#compare", "#saveCurrent", "#idSection", "#all", "#details"):
+        expect(el(selector)).to_be_hidden()
+    expect(el("#dropTitle")).to_contain_text("SyncPilot 生成")
+    expect(el("#generate")).to_contain_text("还原文件")
+    for _ in range(2):
+        page.click("#lang")
+        assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth")
+    page.click('[data-mode="manual"]')
+    expect(el("#k")).to_have_value("59476")
+    expect(el("#dropTitle")).to_contain_text("原厂")
+    page.click("#lang")
+    page.click("#compare")
+    expect(el("#subject")).to_have_text("Compare presets")
+    expect(el(".comparison thead th")).to_have_text(["Preset", "Current", "Option A", "Option B"])
+    assert el("#modal").evaluate("e=>e.scrollWidth<=e.clientWidth")
+    page.click("#close")
+    page.click("#lang")
+    page.click('[data-idx="1"][data-move="0"]')
+    page.click('[data-mode="auto"]')
+    expect(el("#k")).to_have_value(str(alt))
+    page.set_viewport_size(dict(width=1366, height=900))
+    print("PASS previous choice, comparison selection, fixed K, direct preset save and restore isolation")
+
+
 def exercise(page, stock):
     click = page.click
     el = page.locator
@@ -147,6 +212,11 @@ def exercise(page, stock):
     el("#filter").fill("X3-S")
     expect(el("#matches tbody tr")).to_have_count(1)
     expect(el("#matches")).to_contain_text("V1.25")
+    el("#filter").fill("AD300ProII V1.05")
+    expect(el("#matches tbody tr")).to_have_count(1)
+    expect(el("#matches")).to_contain_text("AD300ProII 通用 V1.05")
+    el("#filter").fill("AD300ProII V1.25")
+    expect(el("#matches")).to_have_text("无匹配的版本")
     click("#close")
     click("#guide")
     expect(el("#body")).to_contain_text("30/32")
@@ -157,10 +227,14 @@ def exercise(page, stock):
     click("#another")
     alt = int(value())
     assert alt//2 != old//2
+    check_compare(page, old, alt)
     click("#add")
+    expect(el("#idError")).to_be_hidden()
+    expect(el("#error")).to_be_hidden()
     el("#id1").fill("01")
-    expect(el("#error")).to_contain_text("不能重复")
+    expect(el("#idError")).to_contain_text("不能重复")
     el("#id1").fill("100")
+    expect(el("#idError")).to_contain_text("0–99")
     expect(el("#all")).to_be_disabled()
     el("#id1").fill("0")
     click('[data-idx="1"][data-move="-1"]')
@@ -231,8 +305,8 @@ def exercise(page, stock):
     print("PASS corrupted and duplicate input rejected, BIN round trip without valid ID input")
 
     click("#clear")
-    el("#id1").fill("25")
     click('[data-mode="auto"]')
+    el("#id1").fill("25")
     assert int(value()) == k
     upload(page, stock)
     assert int(value()) == k
